@@ -8,7 +8,7 @@
 #}
 {% set groups = cmpGroups or compare.groups %}
 {% set statusLabel = { "yes": "Yes", "partial": "Partly", "no": "No", "unknown": "Not confirmed", "na": "Not applicable" } %}
-{% set statusIcon = { "yes": "fa-circle-check", "partial": "fa-circle-half-stroke", "no": "fa-circle-xmark", "unknown": "fa-circle-question", "na": "fa-circle-minus" } %}
+{% set statusIcon = { "yes": "fa-circle-check", "partial": "fa-circle-half-stroke", "no": "fa-circle-xmark text-danger", "unknown": "fa-circle-question", "na": "fa-circle-minus" } %}
 <div class="cmp">
   {% if cmpTabs !== false %}
   <fieldset class="cmp-controls">
