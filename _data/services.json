@@ -313,11 +313,6 @@
   "businessFunction": [
     {
       "@type": "QualitativeValue",
-      "name": "Accessibility",
-      "value": "95%+ WCAG 2.1 AA compliance across all indicators"
-    },
-    {
-      "@type": "QualitativeValue",
       "name": "Performance",
       "value": "Core Web Vitals in 'Good' range for 90%+ of pages"
     },

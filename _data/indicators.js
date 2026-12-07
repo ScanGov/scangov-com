@@ -35,7 +35,14 @@ export default async () => {
 
     // Hand-written sections rendered after the generic ones by content/indicator.html.
     // Nunjucks cannot test whether an include file exists, so the path is set here.
-    const extraIncludes = {};
+    const extraIncludes = {
+        accessibility: 'indicator-accessibility.html'
+    };
+
+    // Last content change of a hand-written section, newer than the template's own date
+    const modifiedDates = {
+        accessibility: '2026-12-06'
+    };
 
     // FAQ lists for the hand-written sections. Rendered by _includes/faq.html,
     // which also emits the FAQPage JSON-LD.
@@ -96,6 +103,7 @@ export default async () => {
             videos: value.videos,
             what: whatCopy[key] ?? '',
             extraInclude: extraIncludes[key],
+            modified: modifiedDates[key],
             faq: faqs[key],
             tools: tools[key],
             features: features.filter(f => f.indicator === key),

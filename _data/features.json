@@ -196,6 +196,25 @@
     ]
   },
   {
+    "title": "WCAG targets",
+    "slug": "wcag-targets",
+    "description": "Know which accessibility issues to fix first to meet the WCAG version your organization follows.",
+    "icon": "fa-universal-access",
+    "indicator": "accessibility",
+    "docsPath": "/wcag/",
+    "items": [
+      {
+        "title": "A target for each site: WCAG 2.2 AA, 2.1 AA, or 2.0 AA"
+      },
+      {
+        "title": "A count of the issues that affect your target"
+      },
+      {
+        "title": "The WCAG rule and level for each issue"
+      }
+    ]
+  },
+  {
     "title": "Feedback",
     "slug": "feedback",
     "description": "Collect public feedback and respond in the open, building accountability into your process.",
