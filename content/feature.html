@@ -66,6 +66,8 @@ eleventyComputed:
   </div>
 </div>
 
+{% if feature.extraInclude %}{% include feature.extraInclude %}{% endif %}
+
 {% if feature.indicator %}
 {% for ind in indicators %}
 {% if ind.url == feature.indicator and ind.tools %}
