@@ -55,19 +55,22 @@
     {% if isTool %}{% include "schema-tool.html" %}{% endif %}
     {% if softwareSchema %}{% include "schema-software.html" %}{% endif %}
     {% if isPost %}
+    {#- Google wants full datetimes with a timezone; now-scanning dates arrive as bare "YYYY-MM-DD" strings. -#}
+    {% set publishedIso = date | isoDateTime %}
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "{% if video %}VideoObject{% else %}NewsArticle{% endif %}",
       "headline": {{ title | dump | safe }},
+      {% if video %}"name": {{ title | dump | safe }},{% endif %}
       "description": {{ description | dump | safe }},
       "url": {{ (site.url + page.url) | dump | safe }},
-      "datePublished": {{ date | dump | safe }},
-      {% if modified %}"dateModified": {{ modified | dump | safe }},{% endif %}
+      "datePublished": {{ publishedIso | dump | safe }},
+      {% if modified %}"dateModified": {{ modified | isoDateTime | dump | safe }},{% endif %}
       {% if video %}
       "embedUrl": {{ ("https://www.youtube.com/embed/" + video) | dump | safe }},
       "thumbnailUrl": {{ ("https://i.ytimg.com/vi/" + video + "/hqdefault.jpg") | dump | safe }},
-      "uploadDate": {{ date | dump | safe }},
+      "uploadDate": {{ publishedIso | dump | safe }},
       {% if transcripts[video] %}"transcript": {{ transcripts[video] | join(" ") | dump | safe }},{% endif %}
       {% endif %}
       "author": {
