@@ -20,12 +20,44 @@
         "title": "No manual audits or waiting on IT for a status update"
       }
     ],
+    "checklist": [
+      {
+        "title": "See how every site your organization runs is doing"
+      },
+      {
+        "title": "Know which sites put your organization at risk"
+      },
+      {
+        "title": "Make sure every site has an owner"
+      },
+      {
+        "title": "Hold every team and vendor to one standard"
+      }
+    ],
+    "questions": [
+      {
+        "title": "Which of our sites are most at risk?",
+        "who": "digital team"
+      },
+      {
+        "title": "What is the plan to fix them?",
+        "who": "digital team"
+      },
+      {
+        "title": "Are our sites getting better or worse?",
+        "who": "digital team"
+      },
+      {
+        "title": "Are our vendors meeting the standard?",
+        "who": "procurement"
+      }
+    ],
+    "modified": "2026-12-14",
     "relatedFeatures": [
       "sites-dashboard",
       "pulse",
       "scorecards"
-    ],
-    "concern": "scrutiny"
+    ]
   },
   {
     "title": "Digital service teams",
@@ -51,7 +83,39 @@
         "title": "A GitHub Action that audits every deploy before it goes live"
       }
     ],
-    "modified": "2026-10-26",
+    "checklist": [
+      {
+        "title": "Add every domain you manage to one dashboard"
+      },
+      {
+        "title": "Sort the tasklist and fix the top items first"
+      },
+      {
+        "title": "Send new issues to your team's backlog"
+      },
+      {
+        "title": "Scan each change before it goes live"
+      }
+    ],
+    "questions": [
+      {
+        "title": "Which issues affect the most pages?",
+        "who": "your team"
+      },
+      {
+        "title": "Which fixes can we ship this sprint?",
+        "who": "your team"
+      },
+      {
+        "title": "Did the last release add new issues?",
+        "who": "developers"
+      },
+      {
+        "title": "Which of our sites are missing from scans?",
+        "who": "IT staff"
+      }
+    ],
+    "modified": "2026-12-14",
     "relatedFeatures": [
       "tasklist",
       {
@@ -85,12 +149,44 @@
         "title": "One less thing to explain at contract renewal"
       }
     ],
+    "checklist": [
+      {
+        "title": "Publish a public scorecard for each client site"
+      },
+      {
+        "title": "Fix accessibility and security issues before launch"
+      },
+      {
+        "title": "Keep a dated changelog of fixes"
+      },
+      {
+        "title": "Share the scorecard link in status reports"
+      }
+    ],
+    "questions": [
+      {
+        "title": "What standard does the contract require?",
+        "who": "client"
+      },
+      {
+        "title": "Which indicators matter most to you?",
+        "who": "client"
+      },
+      {
+        "title": "How often do you want progress reports?",
+        "who": "client"
+      },
+      {
+        "title": "Who reviews site feedback?",
+        "who": "client"
+      }
+    ],
+    "modified": "2026-12-14",
     "relatedFeatures": [
       "scorecards",
       "changelog",
       "feedback"
-    ],
-    "concern": "vendor"
+    ]
   },
   {
     "title": "Government leaders",
@@ -113,12 +209,44 @@
         "title": "One shared standard across every team and vendor"
       }
     ],
+    "checklist": [
+      {
+        "title": "List every website your agencies run"
+      },
+      {
+        "title": "Set one standard every agency and vendor follows"
+      },
+      {
+        "title": "Review grades and trends on a regular schedule"
+      },
+      {
+        "title": "Flag sites with failing security or accessibility"
+      }
+    ],
+    "questions": [
+      {
+        "title": "Which of your sites fail the standard?",
+        "who": "agency heads"
+      },
+      {
+        "title": "When will they meet it?",
+        "who": "agency heads"
+      },
+      {
+        "title": "Which vendor runs each site?",
+        "who": "procurement"
+      },
+      {
+        "title": "How do residents report problems?",
+        "who": "website managers"
+      }
+    ],
+    "modified": "2026-12-14",
     "relatedFeatures": [
       "sites-dashboard",
       "pulse",
       "scorecards"
-    ],
-    "concern": "compliance"
+    ]
   },
   {
     "title": "Website managers",
@@ -141,12 +269,44 @@
         "title": "Clear, prioritized fixes instead of a wall of raw data"
       }
     ],
+    "checklist": [
+      {
+        "title": "Turn on alerts for new issues"
+      },
+      {
+        "title": "Check the status bar for pages that still need work"
+      },
+      {
+        "title": "Export issues and assign each one"
+      },
+      {
+        "title": "Rescan after each fix to confirm it worked"
+      }
+    ],
+    "questions": [
+      {
+        "title": "Which high-traffic pages have issues?",
+        "who": "analytics team"
+      },
+      {
+        "title": "Is this issue new, or has it been there a while?",
+        "who": "your team"
+      },
+      {
+        "title": "Who can fix it, and by when?",
+        "who": "developers"
+      },
+      {
+        "title": "Did the fix work on every page?",
+        "who": "your team"
+      }
+    ],
+    "modified": "2026-12-14",
     "relatedFeatures": [
       "status-bar",
       "tasklist",
       "download-issues"
-    ],
-    "concern": "compliance"
+    ]
   },
   {
     "title": "IT staff",
@@ -169,6 +329,39 @@
         "title": "On-demand rescans whenever you ship a fix"
       }
     ],
+    "checklist": [
+      {
+        "title": "Set up single sign-on"
+      },
+      {
+        "title": "Get an API key and pull results into your tools"
+      },
+      {
+        "title": "Keep your URL list in sync with your sitemaps"
+      },
+      {
+        "title": "Rescan on demand after fixes ship"
+      }
+    ],
+    "questions": [
+      {
+        "title": "Which systems need scan data?",
+        "who": "digital team"
+      },
+      {
+        "title": "Are all our domains and subdomains listed?",
+        "who": "website managers"
+      },
+      {
+        "title": "Who needs access, and at what role?",
+        "who": "team leads"
+      },
+      {
+        "title": "How often should we pull results?",
+        "who": "digital team"
+      }
+    ],
+    "modified": "2026-12-14",
     "relatedFeatures": [
       "single-sign-on",
       "url-management",
@@ -196,12 +389,44 @@
         "title": "Data you can point to in renewal conversations, not just claims"
       }
     ],
+    "checklist": [
+      {
+        "title": "Add every domain you host"
+      },
+      {
+        "title": "Check HTTPS and security headers on each one"
+      },
+      {
+        "title": "Track performance trends over time"
+      },
+      {
+        "title": "Share dashboards with customers"
+      }
+    ],
+    "questions": [
+      {
+        "title": "Which sites matter most to your users?",
+        "who": "customers"
+      },
+      {
+        "title": "Which standard do you need to meet?",
+        "who": "customers"
+      },
+      {
+        "title": "Who should get reports?",
+        "who": "customers"
+      },
+      {
+        "title": "What would help at renewal?",
+        "who": "customers"
+      }
+    ],
+    "modified": "2026-12-14",
     "relatedFeatures": [
       "domain-dashboards",
       "indicator-monitoring",
       "changelog"
-    ],
-    "concern": "vendor"
+    ]
   },
   {
     "title": "Procurement officers",
@@ -224,12 +449,44 @@
         "title": "Feedback data that surfaces problems before renewal, not after"
       }
     ],
+    "checklist": [
+      {
+        "title": "Write ScanGov indicators into RFP requirements"
+      },
+      {
+        "title": "Ask for a public scorecard link with each bid"
+      },
+      {
+        "title": "Set a minimum grade for contract acceptance"
+      },
+      {
+        "title": "Review the changelog before renewal"
+      }
+    ],
+    "questions": [
+      {
+        "title": "What grades do the sites you run have today?",
+        "who": "vendors"
+      },
+      {
+        "title": "How fast do you fix accessibility issues?",
+        "who": "vendors"
+      },
+      {
+        "title": "Can we see changelogs from past clients?",
+        "who": "vendors"
+      },
+      {
+        "title": "What happens if a site drops below the required grade?",
+        "who": "vendors"
+      }
+    ],
+    "modified": "2026-12-14",
     "relatedFeatures": [
       "scorecards",
       "changelog",
       "feedback"
-    ],
-    "concern": "vendor"
+    ]
   },
   {
     "title": "Oversight offices",
@@ -252,11 +509,43 @@
         "title": "Data that supports a finding, not just an impression"
       }
     ],
+    "checklist": [
+      {
+        "title": "Scan every agency site in scope"
+      },
+      {
+        "title": "Compare agencies on the same indicators"
+      },
+      {
+        "title": "Look for issues that repeat across agencies"
+      },
+      {
+        "title": "Save dated results to support findings"
+      }
+    ],
+    "questions": [
+      {
+        "title": "Why does this issue show up across your sites?",
+        "who": "agencies"
+      },
+      {
+        "title": "Who is responsible for fixing it?",
+        "who": "agencies"
+      },
+      {
+        "title": "What is the timeline?",
+        "who": "agencies"
+      },
+      {
+        "title": "How will you prevent it next time?",
+        "who": "agencies"
+      }
+    ],
+    "modified": "2026-12-14",
     "relatedFeatures": [
       "sites-dashboard",
       "indicator-monitoring",
       "pulse"
-    ],
-    "concern": "compliance"
+    ]
   }
 ]
