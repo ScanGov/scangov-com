@@ -1,7 +1,7 @@
 ---
 layout: layouts/default
 date: 2025-02-23
-modified: 2026-10-23
+modified: 2026-12-14
 author: ScanGov
 title: "Optimize your digital experience"
 description: "ScanGov monitors websites for AI-readiness, accessibility, security, usability, and readability, and helps teams build better digital experiences."
@@ -11,12 +11,42 @@ softwareSchema: true
 ---
 
 <div class="container page-section">
+  <div class="row g-3">
+    <div class="col-12 col-md-6 d-flex align-items-stretch">
+      <div class="card p-4 w-100">
+        <h2 class="mb-3">Problem</h2>
+        <ul class="list-unstyled mb-0">
+          <li class="mb-2"><i class="fa-solid fa-circle-xmark text-danger me-2" aria-hidden="true"></i>Accessibility barriers shut people out.</li>
+          <li class="mb-2"><i class="fa-solid fa-circle-xmark text-danger me-2" aria-hidden="true"></i>Security gaps put data and trust at risk.</li>
+          <li class="mb-2"><i class="fa-solid fa-circle-xmark text-danger me-2" aria-hidden="true"></i>AI tools and search engines miss or misread content.</li>
+          <li class="mb-2"><i class="fa-solid fa-circle-xmark text-danger me-2" aria-hidden="true"></i>Dense, jargon-heavy pages confuse visitors.</li>
+          <li class="mb-2"><i class="fa-solid fa-circle-xmark text-danger me-2" aria-hidden="true"></i>Issues pile up unseen between audits and redesigns.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 d-flex align-items-stretch">
+      <div class="card p-4 w-100">
+        <h2 class="mb-3">Solution</h2>
+        <ul class="list-unstyled mb-0">
+          <li class="mb-2"><i class="fa-solid fa-circle-check me-2" aria-hidden="true"></i>We scan every page against clear, public standards.</li>
+          <li class="mb-2"><i class="fa-solid fa-circle-check me-2" aria-hidden="true"></i>We turn findings into a prioritized task list.</li>
+          <li class="mb-2"><i class="fa-solid fa-circle-check me-2" aria-hidden="true"></i>We give teams and vendors plain-language fixes.</li>
+          <li class="mb-2"><i class="fa-solid fa-circle-check me-2" aria-hidden="true"></i>We monitor around the clock and flag new issues fast.</li>
+          <li class="mb-2"><i class="fa-solid fa-circle-check me-2" aria-hidden="true"></i>We score progress so you can show results.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="container page-section">
   <div class="row">
     <div class="col-12">
       <h2 class="mb-3">Who we serve</h2>
       <div class="row g-3">
-        {% for item in who | head(3) %}
-          <div class="col-12 col-sm-12 col-md-4 col-lg-4 col-xl-4 d-flex align-items-stretch">
+        {% set homeWho = ["executives", "digital-service-teams", "third-party-vendors", "procurement-officers"] %}
+        {% for item in who %}
+          {% if item.slug in homeWho %}
+          <div class="col-12 col-sm-6 col-lg-3 d-flex align-items-stretch">
             <div class="card p-4 text-center d-flex flex-column align-items-center position-relative">
               <i class="fa-solid {{ item.icon }} fa-3x mt-2 mb-2" aria-hidden="true"></i>
               <h3 class="h5 mt-3">
@@ -25,6 +55,7 @@ softwareSchema: true
               <p class="small text-body-secondary mb-0">{{ item.description }}</p>
             </div>
           </div>
+          {% endif %}
         {% endfor %}
       </div>
       <a href="/who-we-serve/" class="btn btn-outline-primary">Who we serve<i class="fa-solid fa-arrow-right-long ms-2" aria-hidden="true"></i>
