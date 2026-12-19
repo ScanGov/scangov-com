@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   resolveStatusCode, refusalPhrases, describeStep, renderStepsTable, renderAttribution,
-  operatorAsk, blockSummary, renderResults, renderProgress, renderTooLong, renderError, escapeHtml, SCANGOV_IP,
+  operatorAsk, blockSummary, renderResults, renderProgress, verdictKey, escapeHtml, SCANGOV_IP,
 } from '../public/js/scan-check-render.js';
 
 const DOMAIN = 'www.contracosta.ca.gov';
@@ -114,22 +114,39 @@ test('blockSummary: the browser-only denial, robots, crawl-delay and challenge c
   assert.match(blockSummary({ steps: { lighthouse: step({ success: false, challenge: 'cloudflare' }), plainFetch: step({ success: false, challenge: 'cloudflare' }) } }), /sent to a challenge page/);
 });
 
-test('renderResults: allowed', () => {
+test('verdictKey: one catalog key per verdict', () => {
+  assert.equal(verdictKey(ALLOWED), 'goodBot.scan.done');
+  assert.equal(verdictKey(WITH_REFUSALS), 'goodBot.refusals.notice');
+  assert.equal(verdictKey(BLOCKED_999), 'goodBot.scan.failed');
+  assert.equal(verdictKey(FAILED), 'goodBot.load.failed');
+  assert.equal(verdictKey({ canScan: true }), 'goodBot.scan.done');
+  assert.equal(verdictKey({}), 'goodBot.scan.failed');
+});
+
+test('verdictKey: every key is in the catalog', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const catalog = JSON.parse(await readFile(new URL('../_data/messages.json', import.meta.url), 'utf8'));
+  for (const data of [ALLOWED, WITH_REFUSALS, BLOCKED_999, FAILED]) {
+    assert.ok(catalog.entries[verdictKey(data)], verdictKey(data));
+  }
+  for (const key of ['goodBot.check.busy', 'goodBot.check.notice', 'goodBot.check.failed', 'scanner.reach.failed']) assert.ok(catalog.entries[key], key);
+});
+
+test('renderResults: allowed is a callout with no live role and no hand-built verdict', () => {
   const html = renderResults(ALLOWED, undefined, 'example.gov');
-  assert.match(html, /alert alert-success/);
-  assert.match(html, /ScanGov can scan <a href="https:\/\/example.gov"/);
-  assert.match(html, /Every request we made got the page/);
+  assert.match(html, /<div class="alert alert-info mb-4">/);
+  assert.doesNotMatch(html, /role="alert"|alert-success|alert-danger|alert-warning/);
+  assert.doesNotMatch(html, /What we found/);
   assert.match(html, /id="report-url"/);
+  assert.match(html, /id="copy-report-btn" data-action="copy-link"/);
   assert.match(html, /id="new-check-btn"/);
   assert.doesNotMatch(html, /Recommendation/);
 });
 
-test('renderResults: allowed with refusals is a warning that names the refused requests and who to ask', () => {
+test('renderResults: allowed with refusals names the refused requests and who to ask', () => {
   const html = renderResults(WITH_REFUSALS, undefined, DOMAIN);
-  assert.match(html, /alert alert-warning/);
-  assert.match(html, /but the site turns away part of our traffic/);
-  assert.match(html, /But the site turned away our basic request \(HTTP 403\) and turned away our request for robots.txt \(HTTP 403\)\./);
-  assert.match(html, /whose scans fail at times/);
+  assert.match(html, /What we found/);
+  assert.match(html, /The browser that runs the scan got the page, but the site turned away our basic request \(HTTP 403\) and turned away our request for robots.txt \(HTTP 403\)\./);
   assert.match(html, /Ask <strong>CivicPlus<\/strong>/);
   assert.match(html, /Who answered/);
   assert.match(html, /Basic request<\/th>\s*<td>Refused<\/td>\s*<td>403<\/td>\s*<td>Page title: Attention Required! \| Cloudflare<\/td>/);
@@ -137,8 +154,6 @@ test('renderResults: allowed with refusals is a warning that names the refused r
 
 test('renderResults: blocked uses the status.json copy with the operator ask first', () => {
   const html = renderResults(BLOCKED_999, STATUS_999, DOMAIN);
-  assert.match(html, /alert alert-danger/);
-  assert.match(html, /We can't scan <a/);
   assert.match(html, /refused the browser that runs the scan \(HTTP 403\)/);
   assert.match(html, /<h2 class="h3">Problem<\/h2><p>The site is actively blocking automated tools.<\/p>/);
   assert.match(html, /<h2 class="h3">Recommendation<\/h2><p>Ask <strong>CivicPlus<\/strong>/);
@@ -146,15 +161,13 @@ test('renderResults: blocked uses the status.json copy with the operator ask fir
   assert.match(html, /Scan browser \(Lighthouse\)<\/th>\s*<td>Failed<\/td>\s*<td>—<\/td>\s*<td>Lighthouse was unable to reliably load/);
 });
 
-test('renderResults: failed is not called a block; too long is not a verdict; errors are escaped', () => {
+test('renderResults: failed gives the reason; values are escaped', () => {
   const failed = renderResults(FAILED, { code: 994, problem: 'p', recommendation: 'r' }, 'slow.gov');
-  assert.match(failed, /We couldn't finish checking/);
-  assert.match(failed, /This doesn't look like a bot block. Audit timeout/);
+  assert.match(failed, /What we found<\/h2><p>Audit timeout/);
   assert.match(failed, /Timed out/);
-  const tooLong = renderTooLong('slow.gov');
-  assert.match(tooLong, /This is not a verdict/);
-  assert.match(renderError('<img src=x onerror=1>'), /&lt;img src=x onerror=1&gt;/);
   assert.equal(escapeHtml(`a<b>&"'`), 'a&lt;b&gt;&amp;&quot;&#39;');
   const evil = renderResults({ ...ALLOWED, url: 'x' }, undefined, '<script>');
   assert.doesNotMatch(evil, /<script>/);
+  const evilReason = renderResults({ ...FAILED, reason: '<img src=x onerror=1>' }, undefined, 'slow.gov');
+  assert.match(evilReason, /&lt;img src=x onerror=1&gt;/);
 });

@@ -26,18 +26,14 @@ indicator: botability
         {% include "tool-form.html" %}
       </div>
 
-      <div id="scan-loading" class="d-none py-3" aria-live="polite">
-        <div class="text-center">
-          <div class="spinner-border" role="status">
-            <span class="visually-hidden">Checking ...</span>
-          </div>
-        </div>
+      <div id="scan-loading" class="d-none py-3">
+        <div id="scan-status"></div>
         <div id="scan-progress"></div>
       </div>
 
       <div id="scan-results" class="d-none"></div>
 
-      <div class="alert alert-info mt-5">
+      <div class="alert alert-info mt-5" role="note">
         <h2>What is a good bot?</h2>
         <ul>
           <li>It visits slowly and follows the rules in your robots.txt file.</li>
@@ -84,6 +80,8 @@ indicator: botability
   </div>
 </div>
 
+<script src="/js/messages.js" defer></script>
+<script src="/js/action-buttons.js" defer></script>
 <script type="module" src="/js/scan-check.js"></script>
 
 {% include "tool-related.html" %}
