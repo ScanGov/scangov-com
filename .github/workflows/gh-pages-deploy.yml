@@ -7,7 +7,13 @@ on:
   pull_request:
 
 jobs:
+  # The shared message check (see the messages skill in ScanGov/skills). The
+  # deploy waits for it, so a new message problem blocks the deploy.
+  message-lint:
+    uses: ScanGov/components/.github/workflows/message-lint.yml@message-lint-v1
+
   deploy:
+    needs: message-lint
     runs-on: ubuntu-latest
     # Playwright's official image ships Chromium and its system libraries, so
     # ramp-check skips the apt-get and browser download that used to take
