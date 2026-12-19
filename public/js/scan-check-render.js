@@ -3,6 +3,10 @@
  * functions, no DOM access, so they can be tested with node:test
  * (test/scan-check-render.test.mjs). public/js/scan-check.js wires them to the page.
  *
+ * The verdict and every other message come from the catalog (see the messages
+ * skill in ScanGov/skills): verdictKey() picks the key, and scan-check.js
+ * renders it with window.sgMessages above the details built here.
+ *
  * The job (auditor GET /scan-check?jobId=, plan: auditor
  * docs/good-bot-scan-lighthouse-plan.md):
  *   status    'running' | 'done' | 'error'
@@ -244,58 +248,49 @@ function reportBlock() {
       <div class="input-group">
         <label for="report-url" class="visually-hidden">Report link</label>
         <input type="text" class="form-control font-monospace" id="report-url" readonly>
-        <button class="btn btn-outline-primary border mt-0" type="button" id="copy-report-btn">
-          <i class="fa-solid fa-copy me-2" aria-hidden="true"></i>Copy</button>
+        <button class="btn btn-outline-primary border mt-0" type="button" id="copy-report-btn" data-action="copy-link">
+          <i class="fa-solid fa-copy me-2" aria-hidden="true"></i><i class="fa-solid fa-check me-2 d-none" aria-hidden="true"></i>Copy</button>
       </div>`;
 }
 
-// While the job runs: the table filling in, no verdict yet
+// While the job runs: the table filling in, no verdict yet. The progress
+// message (goodBot.check.busy) sits above it.
 export function renderProgress(data, domain) {
-  return `
-    <p class="mt-3">Checking whether <a href="${escapeHtml(toAbsoluteUrl(domain))}" target="_blank" rel="noopener noreferrer" class="font-monospace">${escapeHtml(domain)}</a> lets ScanGovBot in. The scan browser step takes 10 to 30 seconds.</p>
-    ${renderStepsTable(data, domain)}`;
+  return renderStepsTable(data, domain);
 }
 
-export function renderResults(data, statusDef, domain) {
+// The catalog key for the verdict message (goodBot.*), rendered above the details.
+export function verdictKey(data) {
   const verdict = data?.verdict || (data?.canScan ? 'allowed' : 'blocked');
-  const domainLink = `<a href="${escapeHtml(toAbsoluteUrl(domain))}" target="_blank" rel="noopener noreferrer" class="font-monospace">${escapeHtml(domain)}</a>`;
-  let alertClass;
-  let icon;
-  let heading;
-  let lead;
+  if (verdict === 'allowed') return 'goodBot.scan.done';
+  if (verdict === 'allowed-with-refusals') return 'goodBot.refusals.notice';
+  if (verdict === 'failed') return 'goodBot.load.failed';
+  return 'goodBot.scan.failed';
+}
+
+// The details under the verdict message: what we found, what to do, who
+// answered, every request, and a link to share. A callout, so no live role.
+export function renderResults(data, statusDef, domain) {
+  const key = verdictKey(data);
+  let found = '';
   let explain = '';
 
-  if (verdict === 'allowed') {
-    alertClass = 'success'; icon = 'fa-circle-check';
-    heading = `ScanGov can scan ${domainLink}`;
-    lead = 'Every request we made got the page, and robots.txt lets ScanGovBot in.';
-  } else if (verdict === 'allowed-with-refusals') {
-    alertClass = 'warning'; icon = 'fa-triangle-exclamation';
-    heading = `ScanGov can scan ${domainLink}, but the site turns away part of our traffic`;
-    const phrases = refusalPhrases(data);
-    lead = `The browser that runs the scan got the page, so a scan works today. But the site ${escapeHtml(joinList(phrases))}. A site that treats the same identified bot differently from one request to the next is the kind whose scans fail at times.`;
+  if (key === 'goodBot.refusals.notice') {
+    found = `The browser that runs the scan got the page, but the site ${escapeHtml(joinList(refusalPhrases(data)))}.`;
     explain = `
       <h2 class="h3">Recommendation</h2>
       ${operatorAsk(data) || `<p>Ask whoever manages your security settings to allow the ScanGovBot user agent, or the address <code>${SCANGOV_IP}</code>, for every kind of request. <a href="/bot">Learn more</a> about what to allow.</p>`}`;
-  } else if (verdict === 'failed') {
-    alertClass = 'danger'; icon = 'fa-circle-xmark';
-    heading = `We couldn't finish checking ${domainLink}`;
-    lead = `This doesn't look like a bot block. ${escapeHtml(data?.reason || 'The page did not load in the browser that runs the scan.')}`;
+  } else if (key === 'goodBot.load.failed') {
+    found = escapeHtml(data?.reason || 'The page did not load in the browser that runs the scan.');
     explain = statusDefBlock(statusDef, data);
-  } else {
-    alertClass = 'danger'; icon = 'fa-circle-xmark';
-    heading = `We can't scan ${domainLink}`;
-    lead = blockSummary(data);
+  } else if (key === 'goodBot.scan.failed') {
+    found = blockSummary(data);
     explain = statusDefBlock(statusDef, data);
   }
 
   return `
-    <div class="alert alert-${alertClass} mb-4" role="alert">
-      <h2 class="alert-heading h3"><i class="fa-solid ${icon} me-2" aria-hidden="true"></i>${heading}</h2>
-      <p class="mb-0">${lead}</p>
-    </div>
-
-    <div class="alert alert-info mb-4" role="alert">
+    <div class="alert alert-info mb-4">
+      ${found ? `<h2 class="h3">What we found</h2><p>${found}</p>` : ''}
       ${explain}
       ${renderAttribution(data)}
       <h2 class="h3">Details</h2>
@@ -304,21 +299,4 @@ export function renderResults(data, statusDef, domain) {
     </div>
 
     ${checkAnotherSiteButton()}`;
-}
-
-export function renderError(message) {
-  return `
-      <div class="alert alert-danger" role="alert">
-        ${escapeHtml(message)}
-      </div>
-      ${checkAnotherSiteButton()}`;
-}
-
-export function renderTooLong(domain) {
-  return `
-      <div class="alert alert-warning" role="alert">
-        <h2 class="alert-heading h3"><i class="fa-solid fa-triangle-exclamation me-2" aria-hidden="true"></i>The check of <span class="font-monospace">${escapeHtml(domain)}</span> is taking too long</h2>
-        <p class="mb-0">This is not a verdict. The site may be slow to answer, or our scanner may be busy. Try again in a minute.</p>
-      </div>
-      ${checkAnotherSiteButton()}`;
 }

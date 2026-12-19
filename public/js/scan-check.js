@@ -7,9 +7,12 @@
  * returns the job with steps, verdict, code, reason, refusals and attribution.
  * The job runs the same requests the audit runs, Lighthouse's Chrome included,
  * so the verdict is what an audit of this site would conclude today.
+ *
+ * Messages come from the catalog (see the messages skill in ScanGov/skills):
+ * public/js/messages.js and action-buttons.js load first.
  */
 import {
-  resolveStatusCode, renderProgress, renderResults, renderError, renderTooLong,
+  resolveStatusCode, renderProgress, renderResults, verdictKey, checkAnotherSiteButton,
 } from './scan-check-render.js';
 
 const API_BASE = 'https://audits.my.scangov.com';
@@ -29,6 +32,7 @@ function getStatusDefs() {
 const form = document.getElementById('scan-check-form');
 const formSection = document.getElementById('scan-form');
 const loadingSection = document.getElementById('scan-loading');
+const statusSection = document.getElementById('scan-status');
 const progressSection = document.getElementById('scan-progress');
 const resultsSection = document.getElementById('scan-results');
 const siteInput = document.getElementById('site');
@@ -45,42 +49,45 @@ function showForm() {
   location.hash = '';
 }
 
-function showLoading(html) {
+// The progress message is set once per check, so it is announced once; the
+// steps table under it fills in quietly.
+function startLoading(domain) {
   formSection.classList.add('d-none');
   resultsSection.classList.add('d-none');
-  progressSection.innerHTML = html;
+  statusSection.replaceChildren(window.sgMessages.render('goodBot.check.busy', { domain }));
+  progressSection.innerHTML = '';
+  progressSection.setAttribute('aria-busy', 'true');
   loadingSection.classList.remove('d-none');
 }
 
-function showResults(html) {
+function showProgress(html) {
+  progressSection.innerHTML = html;
+}
+
+// A catalog message above the details (if any). The form that had focus is
+// hidden now, so focus moves to the message.
+function showResults(key, vars, html = '') {
   formSection.classList.add('d-none');
   loadingSection.classList.add('d-none');
-  resultsSection.innerHTML = html;
+  statusSection.replaceChildren();
+  progressSection.removeAttribute('aria-busy');
+  const message = window.sgMessages.render(key, vars, { className: 'mb-4' });
+  message.tabIndex = -1;
+  resultsSection.innerHTML = html || checkAnotherSiteButton();
+  resultsSection.prepend(message);
   resultsSection.classList.remove('d-none');
+  message.focus();
   const newCheckBtn = document.getElementById('new-check-btn');
   if (newCheckBtn) newCheckBtn.addEventListener('click', showForm);
 }
 
+// action-buttons.js copies data-copy-value and shows the check.
 function wireReportLink(domain) {
   const input = document.getElementById('report-url');
   const button = document.getElementById('copy-report-btn');
   if (!input || !button) return;
-
   input.value = `${location.origin}${location.pathname}#${encodeURIComponent(domain)}`;
-
-  button.addEventListener('click', async () => {
-    input.select();
-    try {
-      await navigator.clipboard.writeText(input.value);
-      const original = button.innerHTML;
-      button.innerHTML = '<i class="fa-solid fa-check me-2" aria-hidden="true"></i>Copied';
-      setTimeout(() => {
-        button.innerHTML = original;
-      }, 2000);
-    } catch {
-      // Clipboard unavailable - the link stays selected for a manual copy.
-    }
-  });
+  button.dataset.copyValue = input.value;
 }
 
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -94,7 +101,8 @@ async function readJson(response) {
 async function runScan(domain) {
   const run = ++activeRun;
   location.hash = domain;
-  showLoading(renderProgress({ steps: {}, robots: null }, domain));
+  startLoading(domain);
+  showProgress(renderProgress({ steps: {}, robots: null }, domain));
 
   let job;
   try {
@@ -104,33 +112,35 @@ async function runScan(domain) {
     ]);
     job = started;
     if (run !== activeRun) return;
-    showLoading(renderProgress(job, domain));
+    showProgress(renderProgress(job, domain));
 
     const startedAt = Date.now();
     while (job.status === 'running') {
       if (Date.now() - startedAt > GIVE_UP_AFTER_MS) {
-        showResults(renderTooLong(domain));
+        showResults('goodBot.check.notice', { domain });
         return;
       }
       await wait(POLL_INTERVAL_MS);
       if (run !== activeRun) return;
       job = await fetch(`${API_BASE}/scan-check?jobId=${encodeURIComponent(job.jobId)}`).then(readJson);
       if (run !== activeRun) return;
-      if (job.status === 'running') showLoading(renderProgress(job, domain));
+      if (job.status === 'running') showProgress(renderProgress(job, domain));
     }
 
     if (job.status === 'error') {
-      showResults(renderError(`Good bot scan failed: ${job.error || 'the check did not finish'}`));
+      // The scanner's own words stay in the console, not on the page.
+      console.warn('Good bot scan:', job.error);
+      showResults('goodBot.check.failed');
       return;
     }
     const statusDef = statusDefs.find((s) => s.code === resolveStatusCode(job));
-    showResults(renderResults(job, statusDef, domain));
+    showResults(verdictKey(job), { domain }, renderResults(job, statusDef, domain));
     wireReportLink(domain);
   } catch (error) {
     if (run !== activeRun) return;
-    showResults(renderError(error.message && !/fetch/i.test(error.message)
-      ? `Good bot scan failed: ${error.message}`
-      : 'Unable to connect to the good bot scan service. Please try again.'));
+    console.warn('Good bot scan:', error);
+    // A fetch that never got an answer is a TypeError; an answer with an error is not.
+    showResults(error instanceof TypeError ? 'scanner.reach.failed' : 'goodBot.check.failed');
   }
 }
 
