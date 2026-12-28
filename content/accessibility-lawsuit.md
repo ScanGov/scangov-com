@@ -1,7 +1,7 @@
 ---
 layout: layouts/default-plain
 date: 2026-11-11
-modified: 2026-11-11
+modified: 2026-12-28
 author: ScanGov
 title: "Facing a digital accessibility complaint or lawsuit"
 description: "Accessibility problems happen even in organizations that care deeply about access. Scan your whole site with ScanGov now to see where you fall short, fix it, and show your progress."
@@ -98,7 +98,7 @@ The same scan looks at more than accessibility. Fixing what it finds makes your 
 
 ## What a scan can't do
 
-We want to be honest about limits. Automated scans find many common barriers on every page, such as images with no description, text that is hard to see, and form fields with no label. They can't find everything. Some barriers only show up when a person uses a page with a keyboard or a screen reader.
+We want to be honest about limits. Automated scans find many common barriers on every page, such as images with no description, text that is hard to see, and form fields with no label. They can't find everything. Some barriers only show up when a person uses a page with a keyboard or a {% term "screen-reader" %}.
 
 No tool can promise that no one will sue you, and ScanGov doesn't replace your lawyer. What it gives you is the facts, a plan, and a record that the work is under way.
 

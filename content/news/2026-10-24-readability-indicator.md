@@ -1,6 +1,7 @@
 ---
 draft: true
 date: 2026-10-24
+modified: 2026-12-28
 author: ScanGov
 title: "Readability is now a ScanGov indicator"
 description: "Find the pages on your site that are hard to read, set a reading level for your team, and track your progress as you rewrite."
@@ -10,11 +11,11 @@ indicators:
   - readability
 ---
 
-Plain language helps people find answers and act on them. Readability is now a ScanGov indicator, so you can see which pages are hard to read and track your progress as you rewrite them.
+Plain language helps people find answers and act on them. Readability is now a ScanGov {% term "indicator" %}, so you can see which pages are hard to read and track your progress as you rewrite them.
 
 ## What it does
 
-ScanGov scores the main text of every page with the Automated Readability Index (ARI) and the Flesch–Kincaid readability tests. A page passes when its ARI, rounded, is at or below your site's reading level target.
+ScanGov scores the main text of every page with the Automated Readability Index (ARI) and the Flesch–Kincaid readability tests. A page passes when its ARI, rounded, is at or below your site's {% term "reading-level" %} target.
 
 ## How it works
 

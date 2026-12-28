@@ -1,5 +1,6 @@
 ---
 date: 2026-06-06
+modified: 2026-12-28
 author: aaron-hans
 title: "The AI development boom is great. Automated quality checks make it sustainable."
 description: "AI-generated code has consistent quality gaps across accessibility, security, and bot-friendliness. Automated guardrails can catch them before they ship."
@@ -23,11 +24,11 @@ ScanGov audits thousands of websites for bot-friendliness, accessibility, usabil
 
 - **Accessibility gaps are the default output.** AI-generated HTML misses semantic elements, breaks heading order, and skips Accessible Rich Internet Applications (ARIA) attributes. These aren't edge cases. In our audits, broken headings and missing link names are among the most common failures — and AI tools produce both reliably.
 
-- **Client-side rendering hides content.** AI tools often generate JavaScript-heavy solutions without flagging the tradeoffs. The page works in a browser. But any bot (like AI crawlers) that doesn't run JavaScript sees an empty shell. We measure this by comparing what the server sends against what appears after JavaScript runs. The gap is often large.
+- **Client-side rendering hides content.** AI tools often generate JavaScript-heavy solutions without flagging the tradeoffs. The page works in a browser. But any bot (like AI {% term "crawler", "crawlers" %}) that doesn't run JavaScript sees an empty shell. We measure this by comparing what the server sends against what appears after JavaScript runs. The gap is often large.
 
 - **Performance degrades.** Extra dependencies and unnecessary JavaScript add up. [90% of government websites already fail performance thresholds](https://www.linkedin.com/pulse/90-government-websites-have-performance-issues-aaron-hans-m8zpc/). The main cause is too many client-side resources, not slow servers. AI-generated code makes this worse.
 
-- **Security headers get missed.** Content security policies (CSP), HTTP Strict Transport Security (HSTS), HTTPS — these are invisible to users but critical for safety. Non-specialists don't think to check them. AI tools don't reliably add them.
+- **{% term "security-headers", "Security headers" %} get missed.** Content security policies (CSP), HTTP Strict Transport Security (HSTS), HTTPS — these are invisible to users but critical for safety. Non-specialists don't think to check them. AI tools don't reliably add them.
 
 These problems aren't unique to one AI tool. The models produce code that looks right and works in a browser but fails standards checks.
 

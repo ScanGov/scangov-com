@@ -15,9 +15,12 @@ import CleanCSS from "clean-css";
 import { eleventyImageTransformPlugin } from "@11ty/eleventy-img";
 import htmlmin from "html-minifier-terser";
 import { execSync } from "child_process";
+import plainLanguage from './_config/plain-language.js'
 
 /** @param {import("@11ty/eleventy").UserConfig} eleventyConfig */
 export default async function (eleventyConfig) {
+    // {% abbr %} and {% term %} shortcodes (WCAG 3.1.3, 3.1.4)
+    eleventyConfig.addPlugin(plainLanguage)
 
     // Build gitignored content too (e.g. content/news/drafts/) - the
     // `drafts` preprocessor below is what keeps drafts out of production,

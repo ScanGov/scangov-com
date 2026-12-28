@@ -1,7 +1,7 @@
 ---
 layout: layouts/default-plain
 date: 2026-07-18
-modified:
+modified: 2026-12-28
 author: ScanGov
 title: ScanGovBot
 description: "Information about ScanGov's web crawler for site owners and administrators."
@@ -9,46 +9,46 @@ description: "Information about ScanGov's web crawler for site owners and admini
 
 ## About
 
-ScanGovBot is the web crawler operated by [ScanGov](https://scangov.org), a website auditing service. It visits websites to evaluate accessibility, botability, security, and usability compliance. ScanGovBot helps organizations understand how their websites perform against established web standards.
+ScanGovBot is the {% term "crawler", "web crawler" %} that [ScanGov](https://scangov.org) runs. It visits websites to check how well they meet standards for accessibility, {% term "botability" %}, security, and usability. Site owners use the results to see how their sites perform.
 
 ## User-agent
 
-When ScanGovBot visits your site, you'll see the following user-agent string in your server logs:
+When ScanGovBot visits your site, you'll see this user-agent string in your server logs:
 
 `Mozilla/5.0 (compatible; ScanGovBot/1.0; +https://scangov.com/bot)`
 
-Lighthouse audits identify as:
+Lighthouse checks show up as:
 
 `Mozilla/5.0 (compatible; ScanGovBot/1.0; +https://scangov.com/bot) Lighthouse`
 
 ## Behavior
 
 - HTTP method: GET requests only
-- robots.txt: ScanGovBot respects robots.txt directives for both `User-agent: ScanGovBot` and `User-agent: *`
-- Rate limiting: One page at a time per domain, with domain-level checks limited to once per 24 hours
-- Non-destructive: ScanGovBot only reads pages. It does not submit forms, create accounts, or modify content.
-- No authentication: ScanGovBot does not attempt to access pages behind login walls
+- {% term "robots-txt" %}: ScanGovBot follows the rules in robots.txt for both `User-agent: ScanGovBot` and `User-agent: *`
+- Speed: one page at a time per domain. Domain checks run at most once a day.
+- Read only: ScanGovBot only reads pages. It does not fill in forms, make accounts, or change content.
+- No sign-in: ScanGovBot does not try to reach pages that need a sign-in.
 
 ## Scanning frequency
 
-- Per-page audits: Pages are audited on a scheduled basis depending on their priority tier
-- Domain-level checks: Once per domain per 24 hours (robots.txt, sitemap, security.txt, schema markup)
+- Page checks: we check each page on a schedule. More important pages get checked more often.
+- Domain checks: once a day per domain (robots.txt, {% term "sitemap" %}, security.txt, {% term "structured-data", "schema markup" %})
 
 ## IP addresses
 
-If you need to allowlist our crawler, use the IP address below along with our user-agent string. ScanGovBot requests originate from:
+To let our crawler through a firewall, use this IP address with our user-agent string. ScanGovBot visits come from:
 
 `44.236.34.143`
 
 ## What we check
 
-ScanGovBot evaluates:
+ScanGovBot checks:
 
-- Accessibility: Web Content Accessibility Guidelines (WCAG) compliance via Lighthouse accessibility audits
-- Botability: robots.txt validity, sitemap presence, crawlability
+- Accessibility: Web Content Accessibility Guidelines (WCAG) rules, using Lighthouse
+- Botability: whether robots.txt works, whether there is a sitemap, and whether bots can read the pages
 - Security: HTTPS, HTTP Strict Transport Security (HSTS), a content security policy (CSP), security.txt, X-Content-Type-Options
-- Usability: Performance metrics, mobile-friendliness, social metadata
-- Readability: Reading grade level of page content
+- Usability: speed, how pages work on phones, and the tags that set how a page looks when people share it
+- Readability: the {% term "reading-level" %} of the page text
 
 ## Blocking ScanGovBot
 
@@ -61,4 +61,4 @@ Disallow: /
 
 ## Contact
 
-If you have questions about ScanGovBot or want to report an issue, please [contact us](/contact).
+Questions about ScanGovBot, or a problem to report? [Contact us](/contact).
