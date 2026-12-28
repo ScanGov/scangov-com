@@ -1,7 +1,7 @@
 ---
 layout: "layouts/default"
 date: 2025-08-30
-modified: 
+modified: 2026-12-28
 author: ScanGov
 title: People
 description: "The people who build and maintain ScanGov, the open government website monitoring project and service."
@@ -32,27 +32,27 @@ description: "The people who build and maintain ScanGov, the open government web
                 {% if item.title %}<p class="text-body-secondary small mb-3">{{ item.title }}</p>{% endif %}
                 <div class="social fs-5 position-relative" style="z-index:2">
                   {% if item.url %}
-                    <a href="{{ site.baseurl }}{{ item.url }}" target="_blank" rel="noopener" aria-label="Website">
+                    <a href="{{ site.baseurl }}{{ item.url }}" aria-label="Website">
                       <i class="fa-solid fa-link" aria-hidden="true"></i>
                     </a>
                   {% endif %}
                   {% if item.linkedin %}
-                    <a href="{{ item.linkedin }}" target="_blank" rel="noopener" aria-label="LinkedIn">
+                    <a href="{{ item.linkedin }}" aria-label="LinkedIn">
                       <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
                     </a>
                   {% endif %}
                   {% if item.github %}
-                    <a href="{{ item.github }}" target="_blank" rel="noopener" aria-label="GitHub">
+                    <a href="{{ item.github }}" aria-label="GitHub">
                       <i class="fa-brands fa-github" aria-hidden="true"></i>
                     </a>
                   {% endif %}
                   {% if item.mastodon %}
-                    <a href="{{ item.mastodon }}" target="_blank" rel="noopener" aria-label="Mastodon">
+                    <a href="{{ item.mastodon }}" aria-label="Mastodon">
                       <i class="fa-brands fa-mastodon" aria-hidden="true"></i>
                     </a>
                   {% endif %}
                   {% if item.bluesky %}
-                    <a href="{{ item.bluesky }}" target="_blank" rel="noopener" aria-label="Bluesky">
+                    <a href="{{ item.bluesky }}" aria-label="Bluesky">
                       <i class="fa-brands fa-bluesky" aria-hidden="true"></i>
                     </a>
                   {% endif %}

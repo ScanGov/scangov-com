@@ -13,7 +13,7 @@ breadcrumbParent:
   - url: "/features/"
     title: "Features"
 
-templateModified: "2026-09-06"
+templateModified: "2026-12-28"
 
 eleventyComputed:
     title: "{{ feature.title }}"
@@ -38,12 +38,12 @@ eleventyComputed:
       {% if feature.workExample or feature.docsPath %}
       <div class="d-flex flex-column align-items-start gap-2 mt-4">
         {% if feature.workExample %}
-        <a href="{{ feature.workExample }}" class="btn btn-outline-primary mt-0" target="_blank" rel="noopener">
+        <a href="{{ feature.workExample }}" class="btn btn-outline-primary mt-0">
           <i class="fa-solid fa-wand-sparkles" aria-hidden="true"></i>Example
         </a>
         {% endif %}
         {% if feature.docsPath %}
-        <a href="https://docs.scangov.org{{ feature.docsPath }}" class="btn btn-outline-primary mt-0" target="_blank" rel="noopener">
+        <a href="https://docs.scangov.org{{ feature.docsPath }}" class="btn btn-outline-primary mt-0">
           <i class="fa-solid fa-file-lines" aria-hidden="true"></i>Docs
         </a>
         {% endif %}

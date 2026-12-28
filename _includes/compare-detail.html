@@ -43,7 +43,7 @@
           <th scope="row">{{ row.label }}</th>
           {% set cell = compare.scangov.detail[row.id] %}
           <td class="cmp-ours">
-            {% if cell %}<span class="cmp-status cmp-status-{{ cell.status }}"><i class="fa-solid {{ statusIcon[cell.status] }}" aria-hidden="true"></i>{{ statusLabel[cell.status] }}</span><br>{{ cell.text }}{% if cell.url %} <a href="{{ cell.url }}" class="small">More</a>{% endif %}{% else %}<span class="cmp-status cmp-status-unknown">Not recorded</span>{% endif %}
+            {% if cell %}<span class="cmp-status cmp-status-{{ cell.status }}"><i class="fa-solid {{ statusIcon[cell.status] }}" aria-hidden="true"></i>{{ statusLabel[cell.status] }}</span><br>{{ cell.text }}{% if cell.url %} <a href="{{ cell.url }}" class="small">More<span class="visually-hidden"> about {{ row.label }}</span></a>{% endif %}{% else %}<span class="cmp-status cmp-status-unknown">Not recorded</span>{% endif %}
           </td>
           {% for tool in cmpTools %}
           {% set cell = tool.detail[row.id] %}

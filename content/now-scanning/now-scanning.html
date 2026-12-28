@@ -30,7 +30,7 @@ eleventyComputed:
 
 <h2>What happened</h2>
 <ul>
-  <li>We tried: <a href="{{ website.blocked.tried }}" target="_blank" rel="noopener">{{ website.blocked.tried }}</a></li>
+  <li>We tried: <a href="{{ website.blocked.tried }}">{{ website.blocked.tried }}</a></li>
   {% if website.blocked.when %}<li>When: {{ website.blocked.when }}</li>{% endif %}
   {% if website.blocked.httpStatus %}<li>The site answered: HTTP {{ website.blocked.httpStatus }}</li>{% endif %}
   {% if website.blocked.saw %}<li>What we saw: {{ website.blocked.saw }}</li>{% endif %}
@@ -105,9 +105,7 @@ eleventyComputed:
   {% endif %}
   <li>
     <a
-      href="{{ website.url }}"
-      target="_blank"
-      rel="noopener">{{ website.title }}</a>
+      href="{{ website.url }}">{{ website.title }}</a>
   </li>
 </ul>
 {% endif %}

@@ -14,7 +14,7 @@ breadcrumbParent:
   - url: "/who-we-serve/"
     title: "Who we serve"
 
-templateModified: "2026-12-14"
+templateModified: "2026-12-28"
 
 eleventyComputed:
     title: "{{ audience.title }}"
@@ -80,7 +80,7 @@ eleventyComputed:
         <div class="col-12 col-sm-6 {{ relatedCol }} d-flex align-items-stretch">
           <div class="card"><div class="card-body">
             <i class="{{ entry.icon }} fa-lg d-block mb-2" aria-hidden="true"></i>
-            <h3 class="h5 mb-2 mt-3"><a href="{{ entry.url }}" class="stretched-link" target="_blank" rel="noopener">{{ entry.title }}</a></h3>
+            <h3 class="h5 mb-2 mt-3"><a href="{{ entry.url }}" class="stretched-link">{{ entry.title }}</a></h3>
             <p class="card-text small">{{ entry.description }}</p>
           </div></div>
         </div>
