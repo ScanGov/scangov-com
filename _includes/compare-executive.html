@@ -42,7 +42,7 @@
         <tr class="cmp-exec-row" data-concerns="{{ row.concerns | join(' ') }}">
           <th scope="row">{{ row.label }}<span class="cmp-hint">{{ row.hint }}</span></th>
           {% set cell = compare.scangov.executive[row.id] %}
-          <td class="cmp-ours">{{ cell.text }}{% if cell.url %} <a href="{{ cell.url }}" class="small">More</a>{% endif %}</td>
+          <td class="cmp-ours">{{ cell.text }}{% if cell.url %} <a href="{{ cell.url }}" class="small">More<span class="visually-hidden"> about {{ row.label }}</span></a>{% endif %}</td>
           {% for tool in cmpTools %}
           {% set cell = tool.executive[row.id] %}
           <td>{{ cell.text }}{% if cell.source %}<a class="cmp-source" href="{% if not cmpOnToolPage %}/compare/scangov-vs-{{ tool.slug }}/{% endif %}#source-{{ cell.source }}" aria-label="Source {{ cell.source }} for {{ tool.name }}"><sup>[{{ cell.source }}]</sup></a>{% endif %}</td>

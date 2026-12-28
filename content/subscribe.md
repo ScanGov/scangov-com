@@ -1,7 +1,7 @@
 ---
 layout: layouts/cards
 date: 2025-08-08
-modified: 
+modified: 2026-12-28
 author: ScanGov
 title: "Subscribe"
 description: "Get ScanGov updates by email or RSS: new standards, scan findings, product changes, and government website news."
@@ -24,7 +24,7 @@ permalink: /subscribe/
                   <p class="card-text small">{{ item.description }}</p>
                 {% endif %}
                 {% if item.link %}
-                  <a href="{{ item.link }}" class="stretched-link" target="_blank" rel="noopener" aria-label="Subscribe to {{ item.title }}"></a>
+                  <a href="{{ item.link }}" class="stretched-link" aria-label="Subscribe to {{ item.title }}"></a>
                 {% endif %}
               </div>
             </div>

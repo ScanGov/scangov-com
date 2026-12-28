@@ -1,7 +1,7 @@
 ---
 layout: layouts/default
 date: 2025-04-26
-modified: 
+modified: 2026-12-28
 author: ScanGov
 title: "What they say"
 description: "What government digital service leaders, web teams, and partners say about monitoring and improving their websites with ScanGov."
@@ -17,7 +17,7 @@ description: "What government digital service leaders, web teams, and partners s
             {{ item.name }}<br>
             {{ item.title }}<br>
             {%- if item["org-link"] %}
-              <a href="{{ item["org-link"] }}" target="_blank">{{ item.org }}</a>
+              <a href="{{ item["org-link"] }}">{{ item.org }}</a>
             {%- else %}
               {{ item.org }}
             {%- endif -%}
