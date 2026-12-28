@@ -5,6 +5,8 @@
         <p class="m-0 p-0">
           {% if item.title %}
             {% set name = item.title %}
+          {% elif item.shortName and standards_list_type != "guidance" %}
+            {% set name = item.shortName %}
           {% else %}
             {% set name = item.displayName %}
           {% endif %}
