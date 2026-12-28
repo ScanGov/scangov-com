@@ -1,6 +1,7 @@
 ---
 draft: false
 date: 2026-11-02
+modified: 2026-12-28
 author: ScanGov
 video: vXONZgkTzyM
 title: "Introducing the digital experience policy generator"
@@ -27,7 +28,7 @@ The [ScanGov Standards](https://standards.scangov.org/) are the baseline, so the
 
 - Read the sample policy
 - Enter your organization
-- Customize it: the laws to cite, the standards to name, the reading level, and how you monitor
+- Customize it: the laws to cite, the standards to name, the {% term "reading-level" %}, and how you monitor
 - Copy, print, download, or edit the policy
 
 ## Write your policy

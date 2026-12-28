@@ -1,7 +1,7 @@
 ---
 draft: false
 date: 2026-09-16
-modified: 2026-10-29
+modified: 2026-12-28
 author: ScanGov
 title: "One in 10 county government websites block good bots"
 isReport: true
@@ -17,14 +17,14 @@ topics:
 
 Last week we introduced the good bot scan, a tool that tells you whether your website lets a well-behaved bot in. This is an anaysis of how many county government websites let our well behaved bot scan them.
 
-We scanned our list of 2,858 county, parish, and borough websites. Our bot identifies itself clearly as ScanGovBot on every request. We follow all rules in every robots.txt file. We scan slowly so we don't overwhelm a small site with traffic. The rules our bot follows are detailed on our (bot page)[https://scangov.com/bot/]. If our well behaved bot is explicitly denied access we respect that. We do not attempt to circumvent crawling security measures. If our scan requests are denied we will record the failure and stop current scan attempts. We hope that all public websites allow retrieval by well behaved bots.
+We scanned our list of 2,858 county, parish, and borough websites. Our bot identifies itself clearly as ScanGovBot on every request. We follow all rules in every {% term "robots-txt" %} file. We scan slowly so we don't overwhelm a small site with traffic. The rules our bot follows are detailed on our (bot page)[https://scangov.com/bot/]. If our well behaved bot is explicitly denied access we respect that. We do not attempt to circumvent crawling security measures. If our scan requests are denied we will record the failure and stop current scan attempts. We hope that all public websites allow retrieval by well behaved bots.
 
 ## Why this matters
 
 Government websites are a public service. They are created with public resources to be found and read. If our bot is turned away these sites are probably blocking all unknown bots by default. This security stance disables useful public tools. Useful public tools might be:
 
 - AI assistants people might use to ask questions about their county services
-- archive crawlers 
+- archive {% term "crawler", "crawlers" %} 
 - tools evaluating web appication quality like ScanGov
 
 A well-behaved bot announces itself, follows robots.txt, and visits slowly. Site owners may be blocking all bots by default or only letting in a short list of known crawlers. This locks out all the well behaved, less well known tools. It isn't possible to fully lock out Bots not concerned with good behavior. They can take steps to more closely mimic real users.
