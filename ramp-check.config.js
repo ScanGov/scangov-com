@@ -52,5 +52,10 @@ export default {
   // commit a11y-baseline.json; later runs fail only on new findings.
   baseline: "./a11y-baseline.json",
 
+  // Analytics would count every test visit as a real page view, so block it.
+  setup: async (page) => {
+    await page.route(/google-analytics\.com|googletagmanager\.com/, (route) => route.abort());
+  },
+
   out: "ramp-check-report",
 };
