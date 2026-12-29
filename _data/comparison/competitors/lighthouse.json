@@ -44,12 +44,6 @@
     "read-grade": { "status": "no", "text": "Not audited.", "source": 1 },
     "read-target": { "status": "no", "text": "Not audited." }
   },
-  "concerns": {
-    "compliance": "Lighthouse grades one page at a time and keeps nothing. ScanGov runs the same checks across every page and keeps the record a deadline requires.",
-    "budget": "Lighthouse is free, and ScanGov uses it. What you pay ScanGov for is the whole site, the schedule, the history, and the scorecard.",
-    "scrutiny": "Anyone can run Lighthouse on your homepage. ScanGov shows you the same grade before they do, for every page.",
-    "vendor": "A Lighthouse score in a contract is one page, one day, one laptop. A ScanGov scorecard is every page, every month, in public."
-  },
   "faq": [
     { "q": "Does ScanGov use Lighthouse?", "a": "Yes. Lighthouse runs as part of ScanGov's scan for performance and accessibility checks. ScanGov adds its own checks for security headers, security.txt, the .gov domain, crawler access, and readability, then scores everything against 103 open standards." },
     { "q": "Is Lighthouse enough for an accessibility compliance deadline?", "a": "Lighthouse finds a useful share of automated accessibility issues on one page. It does not cover PDFs or video, keeps no history, and cannot tell you how many pages still fail. For a deadline you need every page, on a schedule, with a record." },

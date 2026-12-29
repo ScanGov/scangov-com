@@ -138,11 +138,5 @@
       "text": "Set a reading level target per site.",
       "url": "/features/readability/"
     }
-  },
-  "concerns": {
-    "compliance": "Every page, every indicator, on a schedule, with a dated record of what changed and when.",
-    "budget": "Published prices from $50 a month. The top plan is $12,000 a year.",
-    "scrutiny": "A public scorecard for every domain, so you see your grade before anyone else does.",
-    "vendor": "A neutral, public, monthly record you can write into a contract and check without asking the vendor."
   }
 }

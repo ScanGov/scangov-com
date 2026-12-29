@@ -44,12 +44,6 @@
     "read-grade": { "status": "unknown", "text": "Readability scoring is not described on the pages we checked." },
     "read-target": { "status": "unknown", "text": "Not described on the pages we checked." }
   },
-  "concerns": {
-    "compliance": "Siteimprove covers WCAG, PDF, and authenticated pages. ScanGov adds a public record of where every site stands and the checks Siteimprove leaves out.",
-    "budget": "Siteimprove contracts for public bodies run from $25,000 a year. ScanGov's top plan is $12,000 a year, published, and does not require a quote.",
-    "scrutiny": "Siteimprove results stay inside the account. A ScanGov scorecard shows what anyone with a browser can already find.",
-    "vendor": "Siteimprove reports are yours alone. A ScanGov scorecard is a neutral record you can put in a vendor contract."
-  },
   "faq": [
     { "q": "Do I have to replace Siteimprove to use ScanGov?", "a": "No. ScanGov scans public pages and reports to its own dashboard, so it runs next to Siteimprove. Most teams keep Siteimprove for authenticated pages and analytics and use ScanGov for security headers, crawler access, readability, and the public scorecard." },
     { "q": "How much does Siteimprove cost?", "a": "Siteimprove does not publish prices. Vendr reports $15,000 to $40,000 a year for 1,000 to 5,000 pages and one or two modules, and $25,000 to $100,000 or more a year for government and higher education, plus $2,000 to $10,000 in onboarding. The UK G-Cloud listing shows £1,500 to £11,100 per licence for one add-on. ScanGov plans run $50 to $1,000 a month." },
