@@ -38,9 +38,8 @@ export default {
     viewport: ["mobile", "desktop"],
   },
 
-  // WCAG 2.2 A and AA block; AAA findings (enhanced contrast, for one) warn.
-  // Switch to "wcag-aaa" once the AA findings are clear.
-  policy: "wcag22-aa",
+  // Every WCAG 2.2 level blocks, AAA included (components docs/plans/wcag-aaa.md).
+  policy: "wcag-aaa",
 
   // Primary navigation, for the cross-page consistency check.
   consistency: { nav: "nav.navbar" },
