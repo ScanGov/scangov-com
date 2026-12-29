@@ -1,0 +1,42 @@
+[
+  {
+    "q": "What does ScanGov check?",
+    "a": "ScanGov scans every page of your website for accessibility, security, usability, readability, and AI-readiness, using clear, public <a class='text-decoration-underline' href='https://standards.scangov.org/'>standards</a>."
+  },
+  {
+    "q": "Do I have to switch tools to use ScanGov?",
+    "a": "No. ScanGov scans public pages and reports to its own dashboard, so it runs next to whatever you use today."
+  },
+  {
+    "q": "Does ScanGov see private data?",
+    "a": "No. ScanGov only scans public pages, so no non-public data passes through it."
+  },
+  {
+    "q": "Can we pay by invoice or purchase order?",
+    "a": "Yes. <a class='text-decoration-underline' href='/contact/'>Contact us</a> and we will set it up."
+  },
+  {
+    "q": "Can we cancel anytime?",
+    "a": "Yes. You can cancel your plan at any time."
+  },
+  {
+    "q": "How much does ScanGov cost?",
+    "a": "Plans run from $50 to $1,000 a month, based on how many domains and page scans you need. Compare them on the <a class='text-decoration-underline' href='/plans/'>pricing page</a>."
+  },
+  {
+    "q": "How many people on my team can use ScanGov?",
+    "a": "As many as you need. Every plan includes unlimited users."
+  },
+  {
+    "q": "Can we share our results publicly?",
+    "a": "Yes. Every plan includes a public dashboard, so you can show people your progress."
+  },
+  {
+    "q": "Does ScanGov work with GitHub?",
+    "a": "Yes. Every plan includes <a class='text-decoration-underline' href='/features/github-integration/'>GitHub integration</a>, so issues go straight into your team's workflow."
+  },
+  {
+    "q": "Is ScanGov FedRAMP authorized?",
+    "a": "No. ScanGov does not hold FedRAMP, StateRAMP, or SOC 2, and only scans public pages, so no non-public data passes through it."
+  }
+]

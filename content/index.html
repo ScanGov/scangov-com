@@ -1,72 +1,62 @@
 ---
 layout: layouts/default
 date: 2025-02-23
-modified: 2026-12-14
+modified: 2026-12-28
 author: ScanGov
-title: "Optimize your digital experience"
-description: "ScanGov monitors websites for AI-readiness, accessibility, security, usability, and readability, and helps teams build better digital experiences."
+title: "Build digital services that serve everyone"
+description: "ScanGov checks every page for accessibility, security, usability, readability, and AI-readiness, so everyone can find, use, and trust your services."
 permalink: /
 home: true
 softwareSchema: true
 ---
 
 <div class="container page-section">
+  <h2 class="mb-3">Why ScanGov</h2>
   <div class="row g-3">
-    <div class="col-12 col-md-6 d-flex align-items-stretch">
-      <div class="card p-4 w-100">
-        <h2 class="mb-3">Problem</h2>
-        <ul class="list-unstyled mb-0">
-          <li class="mb-2"><i class="fa-solid fa-circle-xmark text-danger me-2" aria-hidden="true"></i>Accessibility barriers shut people out.</li>
-          <li class="mb-2"><i class="fa-solid fa-circle-xmark text-danger me-2" aria-hidden="true"></i>Security gaps put data and trust at risk.</li>
-          <li class="mb-2"><i class="fa-solid fa-circle-xmark text-danger me-2" aria-hidden="true"></i>AI tools and search engines miss or misread content.</li>
-          <li class="mb-2"><i class="fa-solid fa-circle-xmark text-danger me-2" aria-hidden="true"></i>Dense, jargon-heavy pages confuse visitors.</li>
-          <li class="mb-2"><i class="fa-solid fa-circle-xmark text-danger me-2" aria-hidden="true"></i>Issues pile up unseen between audits and redesigns.</li>
-        </ul>
-      </div>
-    </div>
-    <div class="col-12 col-md-6 d-flex align-items-stretch">
-      <div class="card p-4 w-100">
-        <h2 class="mb-3">Solution</h2>
-        <ul class="list-unstyled mb-0">
-          <li class="mb-2"><i class="fa-solid fa-circle-check me-2" aria-hidden="true"></i>We scan every page against clear, public standards.</li>
-          <li class="mb-2"><i class="fa-solid fa-circle-check me-2" aria-hidden="true"></i>We turn findings into a prioritized task list.</li>
-          <li class="mb-2"><i class="fa-solid fa-circle-check me-2" aria-hidden="true"></i>We give teams and vendors plain-language fixes.</li>
-          <li class="mb-2"><i class="fa-solid fa-circle-check me-2" aria-hidden="true"></i>We monitor around the clock and flag new issues fast.</li>
-          <li class="mb-2"><i class="fa-solid fa-circle-check me-2" aria-hidden="true"></i>We score progress so you can show results.</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</div>
-<div class="container page-section">
-  <div class="row">
-    <div class="col-12">
-      <h2 class="mb-3">Who we serve</h2>
-      <div class="row g-3">
-        {% set homeWho = ["executives", "digital-service-teams", "third-party-vendors", "procurement-officers"] %}
-        {% for item in who %}
-          {% if item.slug in homeWho %}
-          <div class="col-12 col-sm-6 col-lg-3 d-flex align-items-stretch">
-            <div class="card p-4 text-center d-flex flex-column align-items-center position-relative">
-              <i class="fa-solid {{ item.icon }} fa-3x mt-2 mb-2" aria-hidden="true"></i>
-              <h3 class="h5 mt-3">
-                <a href="/who-we-serve/{{ item.slug }}/" class="stretched-link">{{ item.title }}</a>
-              </h3>
-              <p class="small text-body-secondary mb-0">{{ item.description }}</p>
-            </div>
+    {% for item in why %}
+      <div class="col-12 col-md-4 d-flex align-items-stretch">
+        <div class="card">
+          <div class="card-body">
+            <i class="fa-solid {{ item.icon }} fa-lg d-block mb-2" aria-hidden="true"></i>
+            <h3 class="h4 mb-2 mt-3">{{ item.title }}</h3>
+            <p class="card-text small mb-0">{{ item.description }}</p>
           </div>
-          {% endif %}
-        {% endfor %}
+        </div>
       </div>
-      <a href="/who-we-serve/" class="btn btn-outline-primary">Who we serve<i class="fa-solid fa-arrow-right-long ms-2" aria-hidden="true"></i>
-      </a>
-    </div>
+    {% endfor %}
   </div>
 </div>
 <div class="container page-section">
   <h2 class="mb-3">What we scan</h2>
   {% include "indicator_list.html" %}
 </div>
+
+<div class="container page-section">
+  <h2 class="mb-3">Features</h2>
+  {% set homeFeatures = ["tasklist", "indicator-monitoring", "scorecards", "wcag-targets", "broken-links", "readability", "sites-dashboard", "download-issues", "pulse"] %}
+  <div class="row g-3">
+    {% for slug in homeFeatures %}
+      {% for item in features %}
+        {% if item.slug == slug %}
+        <div class="col-12 col-md-4 d-flex align-items-stretch">
+          <div class="card">
+            <div class="card-body">
+              <i class="fa-solid {{ item.icon }} fa-lg d-block mb-2" aria-hidden="true"></i>
+              <h3 class="h4 mb-2 mt-3">
+                <a href="/features/{{ item.slug }}/" class="stretched-link">{{ item.title }}</a>
+              </h3>
+              <p class="card-text small">{{ item.description }}</p>
+            </div>
+          </div>
+        </div>
+        {% endif %}
+      {% endfor %}
+    {% endfor %}
+  </div>
+  <a href="/features/" class="btn btn-outline-primary">Features<i class="fa-solid fa-arrow-right-long ms-2" aria-hidden="true"></i>
+  </a>
+</div>
+
 <div class="container page-section">
   <h2 class="mb-4">How it works</h2>
   <div class="row justify-content-center">
@@ -141,150 +131,58 @@ softwareSchema: true
     </div>
   </div>
 </div>
+
 <div class="container page-section">
-  <h2 class="mb-4">What they say</h2>
-  <div
-    id="quotes-pool"
-    style="display:none"
-    aria-hidden="true">
-    <div class="row g-3">
-      {% for item in quotes %}
-        <div class="col-12 col-md-6">
-          <div class="card p-4 h-100">
-            <blockquote class="mb-3">
-              <p class="fs-5">&ldquo;{{ item.quote | safe }}&rdquo;</p>
-            </blockquote>
-            <div class="mt-auto small text-body-secondary">
-              {{ item.name }}<br>
-              {{ item.title }}<br>
-              {{ item.org }}
+  <div class="row">
+    <div class="col-12">
+      <h2 class="mb-3">Who we serve</h2>
+      <div class="row g-3">
+        {% set homeWho = ["executives", "digital-service-teams", "third-party-vendors", "procurement-officers"] %}
+        {% for item in who %}
+          {% if item.slug in homeWho %}
+          <div class="col-12 col-sm-6 col-lg-3 d-flex align-items-stretch">
+            <div class="card p-4 text-center d-flex flex-column align-items-center position-relative">
+              <i class="fa-solid {{ item.icon }} fa-3x mt-2 mb-2" aria-hidden="true"></i>
+              <h3 class="h5 mt-3">
+                <a href="/who-we-serve/{{ item.slug }}/" class="stretched-link">{{ item.title }}</a>
+              </h3>
+              <p class="small text-body-secondary mb-0">{{ item.description }}</p>
             </div>
           </div>
-        </div>
-      {% endfor %}
+          {% endif %}
+        {% endfor %}
+      </div>
+      <a href="/who-we-serve/" class="btn btn-outline-primary">Who we serve<i class="fa-solid fa-arrow-right-long ms-2" aria-hidden="true"></i>
+      </a>
     </div>
   </div>
-  <div class="row g-3" id="quotes-row"></div>
-  <script>
-      (function() {
-    var pool = Array.from(document.querySelector('#quotes-pool .row').children);
-    var shuffled = pool.slice().sort(function() { return Math.random() - 0.5; }).slice(0, 2);
-    var target = document.getElementById('quotes-row');
-    shuffled.forEach(function(el) { target.appendChild(el); });
-      })();
-  </script>
-  <a href="/what-they-say" class="btn btn-outline-primary">What they say<i class="fa-solid fa-arrow-right-long ms-2" aria-hidden="true"></i>
+</div>
+
+<div class="container page-section">
+  <h2 class="mb-3">Pricing</h2>
+  {% set plansLevel = 3 %}
+  {% include "plans.html" %}
+  <p>Not sure which plan fits? <a href="/demo/">Schedule a demo</a>.</p>
+</div>
+
+<div class="container page-section">
+  {% set faq = faqs | head(5) %}
+  {% set faqCards = true %}
+  {% include "faq.html" %}
+  <a href="/faq/" class="btn btn-outline-primary mt-3">More questions<i class="fa-solid fa-arrow-right-long ms-2" aria-hidden="true"></i>
   </a>
 </div>
+
 <div class="container page-section">
-  <div class="row">
-    <div class="col-12">
-      <h2 class="mb-3">GovX Awards</h2>
+  <div class="card p-4 p-md-5 text-center">
+    <h2 class="mb-3">Start building services that serve everyone</h2>
+    <p class="lead mx-auto mb-4">Get a prioritized list of fixes, so every visitor can use your services.</p>
+    <div>
+      <a href="/plans" class="btn btn-primary">
+        <i class="fa-solid fa-rocket" aria-hidden="true"></i>Get started</a>
+      &nbsp;
+      <a href="/demo" class="btn btn-outline-primary">
+        <i class="fa-solid fa-calendar-check" aria-hidden="true"></i>Schedule demo</a>
     </div>
   </div>
-  <div class="row align-items-start">
-    <div class="col-12 col-md-4 d-none d-md-block">
-      <a href="{{ site.baseurl }}government-experience-awards">
-        <img
-          src="/../public/assets/img/govx-og.png"
-          class="mb-4 img-fluid border rounded"
-          loading="lazy"
-          alt="">
-        <span class="visually-hidden">Government Experience Awards</span>
-      </a>
-    </div>
-    <div class="col-12 col-md-8">
-      <a href="{{ site.baseurl }}government-experience-awards">
-        <img
-          src="/../public/assets/img/govx-og.png"
-          class="my-4 img-fluid border rounded shadow d-block d-md-none"
-          loading="lazy"
-          alt="">
-        <span class="visually-hidden">Government Experience Awards</span>
-      </a>
-      <p class="fs-5">
-        ScanGov provides essential data to support judging for the Center for Digital Government's Government Experience Awards.
-      </p>
-      <a href="{{ site.baseurl }}government-experience-awards" class="btn btn-outline-primary">GovX Awards<i class="fa-solid fa-arrow-right-long ms-2" aria-hidden="true"></i>
-      </a>
-    </div>
-  </div>
-</div>
-<div class="container page-section">
-  <div class="row">
-    <div class="col-12">
-      <h2 class="mb-3">Features</h2>
-      <div
-        id="features-pool"
-        style="display:none"
-        aria-hidden="true">
-        {% for item in features %}
-          <div class="col-12 col-sm-12 col-md-4 col-lg-4 col-xl-4 d-flex align-items-stretch">
-            <div class="card">
-              <div class="card-body">
-                <i class="fa-solid {{ item.icon }} fa-lg d-block mb-2" aria-hidden="true"></i>
-                <h3 class="h4 mb-2 mt-3">
-                  <a href="/features/{{ item.slug }}/" class="stretched-link">{{ item.title }}</a>
-                </h3>
-                <p class="card-text small">{{ item.description }}</p>
-              </div>
-            </div>
-          </div>
-        {% endfor %}
-      </div>
-      <div class="row g-3" id="features-cards"></div>
-      <a href="/features/" class="btn btn-outline-primary">Features<i class="fa-solid fa-arrow-right-long ms-2" aria-hidden="true"></i>
-      </a>
-    </div>
-  </div>
-</div>
-<script>
-  (function() {
-  var pool = Array.from(document.getElementById('features-pool').children).slice(0, 6);
-  var target = document.getElementById('features-cards');
-  pool.forEach(function(el) { target.appendChild(el); });
-  })();
-</script>
-<div class="container page-section">
-  <div class="row">
-    <div class="col-12">
-      <h2 class="mb-3">ScanGov in action</h2>
-      <p class="lead">See how ScanGov works using live websites.</p>
-      {% include "now_scanning_list.html" %}
-      <a href="{{ site.baseurl }}now-scanning" class="btn btn-outline-primary">Now scanning ...<i class="fa-solid fa-arrow-right-long ms-2" aria-hidden="true"></i>
-      </a>
-    </div>
-  </div>
-</div>
-<div class="container page-section">
-  <div class="row">
-    <div class="col-12">
-      <h2 class="mb-3">News</h2>
-      <div class="row g-3">
-        {% for post in collections.postsByDate | head(3) %}
-          <div class="col-12 col-sm-12 col-md-4 col-lg-4 col-xl-4 d-flex align-items-stretch">
-            <div class="card">
-              <div class="card-body">
-                <i class="fa-solid fa-newspaper fa-lg d-block mb-2" aria-hidden="true"></i>
-                <h3 class="h4 mb-2 mt-3">
-                  <a href="{{ post.url }}" class="stretched-link">{{ post.data.title }}</a>
-                </h3>
-                <p class="card-text small">{{ post.data.description }}</p>
-              </div>
-            </div>
-          </div>
-        {% endfor %}
-      </div>
-      <a href="/news/" class="btn btn-outline-primary">News<i class="fa-solid fa-arrow-right-long ms-2" aria-hidden="true"></i>
-      </a>
-    </div>
-  </div>
-</div>
-<div class="container page-section">
-  <div class="row">
-    <div class="col-12">
-      <h2 class="mb-3">Plans</h2>
-    </div>
-  </div>
-  {% include "plans.html" %}
 </div>

@@ -1,12 +1,17 @@
+{#
+  Set `plansLevel` before including to change the card heading level
+  (default 2; the homepage uses 3 under its Pricing heading).
+#}
+{% set pl = plansLevel or 2 %}
 <div class="row">
   {% for item in plans %}
     <div class="col-lg-3 d-flex">
       <div class="card card-plans mb-4 position-relative">
         <div class="card-header">
-          <h2 class="my-0 fw-normal h5">{{ item.shortName }}</h2>
+          <h{{ pl }} class="my-0 fw-normal h5">{{ item.shortName }}</h{{ pl }}>
         </div>
         <div class="card-body pt-4">
-          <h3 class="card-title h2 pb-3">{{ item.price }}</h3>
+          <h{{ pl + 1 }} class="card-title h2 pb-3">{{ item.price }}</h{{ pl + 1 }}>
           <ul class="list-unstyled mt-3 mb-4">
             {% for check in item.checks %}
               <li class="mb-2">

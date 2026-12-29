@@ -1,14 +1,32 @@
 [
-    {
-        "title": "Fully know the digital government landscape"
-    },
-    {
-        "title": "Holistically monitor digital services"
-    },
-    {
-        "title": "Align government/vendor priorities"
-    },
-    {
-        "title": "Easily share status with non-technical stakeholders"
-    }
+  {
+    "title": "Help people access services",
+    "description": "Make sure everyone, including people with disabilities, can use and understand your pages.",
+    "icon": "fa-universal-access"
+  },
+  {
+    "title": "Get found by AI and search",
+    "description": "Make sure AI tools and search engines can read your content and point people to it.",
+    "icon": "fa-robot"
+  },
+  {
+    "title": "Protect trust and data",
+    "description": "Catch security gaps before they put your visitors or your reputation at risk.",
+    "icon": "fa-shield-halved"
+  },
+  {
+    "title": "Lower legal risk",
+    "description": "Find accessibility issues before they turn into complaints or lawsuits.",
+    "icon": "fa-scale-balanced"
+  },
+  {
+    "title": "Save your team time",
+    "description": "Know what to fix first, so staff and vendors spend their time where it counts.",
+    "icon": "fa-list-check"
+  },
+  {
+    "title": "Show progress to leaders",
+    "description": "Share plain scores anyone can understand, without a technical briefing.",
+    "icon": "fa-chart-simple"
+  }
 ]
