@@ -4,9 +4,9 @@
       <div class="card p-4 w-100 text-center d-flex flex-column align-items-center">
         <a href="/{{ item.link }}" class="nav-link stretched-link">
           <i
-            class="fa-solid fa-{{ item.icon }} fa-3x mb-3"
+            class="fa-solid fa-{{ item.icon }} fa-3x mb-3 sg-indicator-icon"
             aria-hidden="true"
-            style="color: {{ item.color }}"></i>
+            style="--sg-indicator-color: {{ item.color }}"></i>
           {% if indicatorHeading == "h2" %}<h2 class="h5 my-2">{{ item.name }}</h2>{% else %}<h3 class="h5 my-2">{{ item.name }}</h3>{% endif %}
         </a>
         <p class="small text-body-secondary mb-0">{{ item.description }}</p>
