@@ -2,6 +2,7 @@
 title: "New ScanGov readability scanner"
 description: "Helping web managers evaluate content readability."
 date: 2025-10-27
+modified: 2026-12-28
 ogImage: pages/readability-scanner.png
 ogImageAlt: "Readability scanner"
 topics:
@@ -28,4 +29,6 @@ The readability scanner tests scores for:
 
 Video demo of the ScanGov [readability scanner](https://scangov.com/tools/readability):
 
-{% youtube "5oPoDCMG1hM", "Video demo of the ScanGov readability scanner", "border" %}
+{% youtube "5oPoDCMG1hM", "Video demo of the ScanGov readability scanner", "border mb-3" %}
+
+{% set transcriptId = "5oPoDCMG1hM" %}{% set transcriptLevel = 3 %}{% include "transcript.html" %}
