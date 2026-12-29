@@ -1,0 +1,131 @@
+---
+layout: layouts/default
+date: 2026-12-28
+author: ScanGov
+title: "Compare website scores"
+toolName: "Compare scores"
+breadcrumbParent:
+  - url: "/tools/"
+    title: "Tools"
+breadcrumbCurrent: "Compare scores"
+description: "Compare the ScanGov scores of up to four government websites side by side, for accessibility, AI and search readiness, security, usability, and readability."
+permalink: /tools/compare/
+isTool: true
+toolIndicators:
+  - accessibility
+  - botability
+  - security
+  - usability
+  - readability
+home: false
+faq:
+  - q: Where do the scores come from?
+    a: >-
+      From the ScanGov scan of each site's homepage. These are the same scores shown on the site's
+      <a href="https://scangov.org">ScanGov profile</a>. The "Last scanned" row shows when we last
+      checked each one.
+  - q: How is the overall score worked out?
+    a: >-
+      It is the share of ScanGov standards the homepage passes, out of 100. A is 90 or more, B is
+      80 to 89, C is 70 to 79, D is 60 to 69, and F is below 60.
+  - q: Why can't I find a website?
+    a: >-
+      The tool covers the sites on the ScanGov list: federal, state, county, city, and higher
+      education websites. Enter the domain only, such as example.gov, without https:// or a page.
+  - q: How do I share a comparison?
+    a: >-
+      The page address holds the websites you picked. Use the Copy link button and send it. Anyone
+      who opens it sees the same comparison with the latest scores.
+  - q: Does this check every page of a site?
+    a: >-
+      No. It compares homepage scores. The ScanGov monitoring product scans every page of a site
+      and lists each issue to fix.
+---
+
+<div class="container page-section">
+  <div class="row">
+    <div class="col-12 col-sm-12 col-md-2 col-lg-2 col-xl-2"></div>
+    <div class="col-12 col-sm-12 col-md-8 col-lg-8 col-xl-8">
+
+      <div class="d-print-none">
+        {% set toolFormId = "compare-form" %}
+        {% set toolFieldLabel = "Websites" %}
+        {% set toolPlaceholder = "example.gov" %}
+        {% set toolFieldHint = "A domain, such as example.gov. Add up to 4 websites." %}
+        {% set toolButtonLabel = "Compare" %}
+        {% set toolFormExtra %}
+          <div class="col-12">
+            <div class="d-flex flex-column align-items-start gap-2">
+              <div id="site-list" class="d-flex flex-column gap-2 w-100"></div>
+              <button type="button" id="add-site" class="btn btn-outline-primary btn-sm" disabled>
+                <i class="fa-solid fa-plus" aria-hidden="true"></i> Add website
+              </button>
+            </div>
+            <datalist id="compare-sites"></datalist>
+          </div>
+        {% endset %}
+        {% include "tool-form.html" %}
+      </div>
+
+      <div id="compare-results" class="mt-4 d-none" data-source="https://scangov.org/data/compare.json" data-profiles="https://scangov.org/profile/">
+        <h2 id="compare-heading" tabindex="-1">Scores</h2>
+        <div id="compare-actions"></div>
+        <div id="compare-table-wrap" class="table-responsive" role="region" aria-labelledby="compare-heading" tabindex="0"></div>
+      </div>
+
+      {#- The action bar is cloned in once there is a table, so its menus keep the
+          formats this page registers in compare.js. -#}
+      <template id="compare-actions-template">
+        {% set actionsContentId = "#compare-table" %}
+        {% set actionsFileName = "scangov-compare" %}
+        {% set actionsCopy = ["text", "md"] %}
+        {% set actionsDownload = ["csv", "json", "md"] %}
+        {% set actionsWrapperClass = "d-print-none" %}
+        {% include "action-buttons.html" %}
+      </template>
+
+      {#- Topic names and pages, in table order. -#}
+      {% set compareTopics = [] %}
+      {% for key in toolIndicators %}
+        {% for ind in indicators %}
+          {% if ind.url == key %}{% set ignored = compareTopics.push({ key: ind.url, name: ind.name, url: "/" + ind.url + "/", icon: ind.icon }) %}{% endif %}
+        {% endfor %}
+      {% endfor %}
+      <script type="application/json" id="compare-topics">{{ compareTopics | dump | safe }}</script>
+      {#- Why a site was not scanned, by status code (ScanGov/data status.json), worded like the rankings pages. -#}
+      {% set compareStatuses = [] %}
+      {% for def in statusDefs %}{% if def.code != 200 %}{% set ignored = compareStatuses.push({ code: def.code, label: def.label, text: def.statusDescription | replace("fully scan", "scan") | replace("your site", "this site") }) %}{% endif %}{% endfor %}
+      <script type="application/json" id="compare-statuses">{{ compareStatuses | dump | safe }}</script>
+
+      <div class="alert alert-info mt-5 d-print-none" role="note">
+        <h2>About compare scores</h2>
+        <p>See how government websites stack up. Pick up to four sites to see their ScanGov scores side
+          by side: the overall grade, plus scores for accessibility, AI and search readiness, security,
+          usability, and readability. Copy the link to share
+          the comparison, or download it as a spreadsheet.</p>
+        <h2>How to read the scores</h2>
+        <p>Each score is out of 100. Higher is better. The overall score is the share of
+          <a href="https://standards.scangov.org/">ScanGov standards</a> the homepage passes. Each site
+          name links to its full profile, with the standards it passes and the ones to fix.</p>
+        <h2>Guidance</h2>
+        <ul>
+          <li><a href="https://scangov.org/rankings/">Rankings</a>: every site on the ScanGov list, ranked</li>
+          <li><a href="https://standards.scangov.org/">ScanGov Standards</a></li>
+        </ul>
+        {% include "faq.html" %}
+        {% include "tool-demo.html" %}
+      </div>
+
+    </div>
+    <div class="col-12 col-sm-12 col-md-2 col-lg-2 col-xl-2"></div>
+  </div>
+</div>
+
+<script src="/js/messages.js" defer></script>
+<script src="/js/field-errors.js" defer></script>
+<script src="/js/action-buttons.js" defer></script>
+<script type="module" src="/js/compare.js"></script>
+
+<div class="d-print-none">
+{% include "tool-related.html" %}
+</div>
