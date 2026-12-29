@@ -8,14 +8,37 @@
     {% include "faq.html" %}
 
   Renders nothing when the page has no `faq` list.
+
+  Set `faqCards = true` before including to show each question as a card
+  in a grid (the homepage does this) instead of a plain list. Set
+  `faqHeading = false` to leave out the section heading when the page's h1
+  already says it (the /faq/ page); the questions then become h2s.
 #}
+{% set fq = 2 if faqHeading === false else 3 %}
 {% if faq %}
 <section id="faq">
-  <h2>Frequently asked questions</h2>
+  {% if faqHeading !== false %}
+  <h2{% if faqCards %} class="mb-3"{% endif %}>Frequently asked questions</h2>
+  {% endif %}
+  {% if faqCards %}
+  <div class="row g-3">
+    {% for item in faq %}
+    <div class="col-12 col-md-6 col-lg-4 d-flex align-items-stretch">
+      <div class="card">
+        <div class="card-body">
+          <h{{ fq }} class="h5 mb-2">{{ item.q }}</h{{ fq }}>
+          <p class="card-text small mb-0">{{ item.a | safe }}</p>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
   {% for item in faq %}
   <h3 class="h5 mt-4">{{ item.q }}</h3>
   <p>{{ item.a | safe }}</p>
   {% endfor %}
+  {% endif %}
 </section>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{% for item in faq %}{% if not loop.first %},{% endif %}{"@type":"Question","name":{{ item.q | dump | safe }},"acceptedAnswer":{"@type":"Answer","text":{{ item.a | dump | safe }}}}{% endfor %}]}</script>
 {% endif %}
