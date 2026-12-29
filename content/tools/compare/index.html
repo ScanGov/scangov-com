@@ -1,6 +1,7 @@
 ---
 layout: layouts/default
 date: 2026-12-28
+modified: 2026-12-29
 author: ScanGov
 title: "Compare website scores"
 toolName: "Compare scores"
@@ -8,7 +9,7 @@ breadcrumbParent:
   - url: "/tools/"
     title: "Tools"
 breadcrumbCurrent: "Compare scores"
-description: "Compare the ScanGov scores of up to four government websites side by side, for accessibility, AI and search readiness, security, usability, and readability."
+description: "Compare the ScanGov scores of up to four websites side by side, for accessibility, AI and search readiness, security, usability, and readability."
 permalink: /tools/compare/
 isTool: true
 toolIndicators:
@@ -51,13 +52,13 @@ faq:
         {% set toolFormId = "compare-form" %}
         {% set toolFieldLabel = "Websites" %}
         {% set toolPlaceholder = "example.gov" %}
-        {% set toolFieldHint = "A domain, such as example.gov. Add up to 4 websites." %}
+        {% set toolFieldHint = "Add up to 4 websites." %}
         {% set toolButtonLabel = "Compare" %}
         {% set toolFormExtra %}
           <div class="col-12">
             <div class="d-flex flex-column align-items-start gap-2">
               <div id="site-list" class="d-flex flex-column gap-2 w-100"></div>
-              <button type="button" id="add-site" class="btn btn-outline-primary btn-sm" disabled>
+              <button type="button" id="add-site" class="btn btn-outline-primary btn-sm" aria-describedby="site-help" disabled>
                 <i class="fa-solid fa-plus" aria-hidden="true"></i> Add website
               </button>
             </div>
@@ -99,7 +100,7 @@ faq:
 
       <div class="alert alert-info mt-5 d-print-none" role="note">
         <h2>About compare scores</h2>
-        <p>See how government websites stack up. Pick up to four sites to see their ScanGov scores side
+        <p>See how websites stack up. Pick up to four sites to see their ScanGov scores side
           by side: the overall grade, plus scores for accessibility, AI and search readiness, security,
           usability, and readability. Copy the link to share
           the comparison, or download it as a spreadsheet.</p>
