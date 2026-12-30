@@ -1,7 +1,7 @@
 ---
 layout: layouts/default
 date: 2025-10-19
-modified: 2026-12-28
+modified: 2026-12-29
 author: ScanGov
 title: "Reading level checker"
 toolName: "Readability scan"
@@ -14,7 +14,16 @@ ogImageAlt: "Reading level checker"
 description: "Free reading level checker. Find the reading grade level of any web page with the Automated Readability Index and Flesch–Kincaid, scored against the plain language standard."
 permalink: /tools/readability/
 isTool: true
-indicator: readability
+video: 5oPoDCMG1hM
+relatedLinks:
+  - url: https://standards.scangov.org/automated-readability-index/
+    title: "Automated Readability Index standard"
+  - url: https://standards.scangov.org/flesch-kincaid/
+    title: "Flesch-Kincaid standard"
+  - url: https://www.plainlanguage.gov/guidelines/
+    title: "Federal plain language guidelines"
+  - url: https://digital.gov/topics/plain-language
+    title: "Digital.gov plain language tips"
 home: false
 faq:
   - q: What reading grade should web content be?
@@ -78,59 +87,23 @@ faq:
   <h2>About readability scan</h2>
   <p>Plain language helps people find answers fast. This scan loads a page and finds its main text.
     It scores that text with two formulas: the Automated Readability Index (ARI) and Flesch-Kincaid.
-    A page passes at grade 8 or below. Strong content teams aim for grade 6. The scan is free, needs
-    no signup, and shows results on this page.</p>
+    A page passes at grade 8 or below. The scan is free, needs no signup, and shows results on this
+    page.</p>
   <h2>Method</h2>
-  <p>The scan uses the public equations for the
-    <a href="https://standards.scangov.org/automated-readability-index/">Automated Readability Index (ARI)</a>
-    and the
-    <a href="https://en.wikipedia.org/wiki/Flesch%E2%80%93Kincaid_readability_tests">Flesch–Kincaid readability tests</a>.
-    ARI counts characters, words, and sentences. Flesch–Kincaid also counts syllables. The scan
-    reviews the page and pulls out the main content. Some parts of a page, like headings, have no
-    punctuation. The scan adds a period to the end of each one, so the formulas grade all the
-    content fairly.</p>
-  <h2>About readability</h2>
-  <p>Readability measures how easy text is to understand. It looks at words and layout. Formulas
-    like Flesch-Kincaid and ARI guess a reading grade. ARI uses letters per word and words per
-    sentence to give a U.S. school grade. Grade 8 means eighth grade. Simple words, short sentences,
-    clear design, and easy fonts help people read.</p>
-  <h2>Why it matters</h2>
-  <p>People get what they need the first time, without calling or visiting. Short sentences and
-    common words help every reader. That includes people who read in a second language and people in
-    a hurry.</p>
+  <p>The scan follows the <a href="https://standards.scangov.org/readability/">readability standard</a>.
+    It pulls out the main text of the page and skips menus and boilerplate. Some parts of a page,
+    like headings, have no punctuation, so the scan adds a period to the end of each one. Then it runs
+    the public equations for
+    <a href="https://standards.scangov.org/automated-readability-index/">ARI</a>
+    and
+    <a href="https://en.wikipedia.org/wiki/Flesch%E2%80%93Kincaid_readability_tests" class="text-nowrap">Flesch–Kincaid</a>.
+    ARI counts characters, words, and sentences. Flesch–Kincaid also counts syllables. A page passes
+    when its ARI rounds to grade 8 or below, the same rule as the ScanGov scan.</p>
   <h2>What grade to aim for</h2>
-  <p>Grade 8 is a common goal for a general audience. It is the level ScanGov scores against.
-    Teams with strong plain language habits aim for grade 6. Aim for 6 on the pages people need
-    most, like applying, paying, and reporting. Use 8 as the lowest bar.</p>
-  <p>The formulas measure only word and sentence length. So the quickest wins are simple ones.
-    Write one idea per sentence. Pick common words over formal ones. Put the action first. Use
-    headings and lists in place of long paragraphs. The
-    <a href="https://www.plainlanguage.gov/guidelines/">federal plain language guidelines</a> and
-    <a href="https://digital.gov/topics/plain-language">digital.gov plain language tips</a> have
-    more.</p>
-  <h2>What the scan checks</h2>
-  <p>The <a href="https://standards.scangov.org/readability/">readability standard</a> looks at the
-    main text of a page. It skips menus and boilerplate. Then it runs two public formulas:
-    <a href="https://standards.scangov.org/automated-readability-index/">ARI</a> and
-    <a href="https://standards.scangov.org/flesch-kincaid/">Flesch-Kincaid</a>. A page passes when
-    its ARI rounds to grade 8 or below.</p>
-  <p>Readability is its own {% term "indicator" %}. ScanGov scores it next to
-    <a href="/accessibility/">accessibility</a>, <a href="/botability/">botability</a>,
-    <a href="/security/">security</a>, and <a href="/usability/">usability</a>. Plain language work
-    shows up as its own grade. This scan uses the same formulas and pass rule as the ScanGov scan.
-    It also shows the exact text it scored.</p>
-  <h2>Track it over time</h2>
-  <p>Rewriting many pages takes months. To see progress, measure every page, again and again. The
-    ScanGov monitoring product scans every page. Its
-    <a href="/features/readability/">readability section</a> lists pages above the target grade.
-    Your team can work through the list, watch it shrink, and catch new text that slips.</p>
-  <h2>Guidance</h2>
-  <ul>
-    <li><a href="/readability/">Readability</a>: ScanGov readability standards and guidance</li>
-    <li><a href="https://standards.scangov.org/readability/">Readability standard</a></li>
-    <li><a href="https://standards.scangov.org/automated-readability-index/">Automated Readability Index</a></li>
-    <li><a href="https://standards.scangov.org/flesch-kincaid/">Flesch-Kincaid</a></li>
-  </ul>
+  <p>Grade 8 is the lowest bar. Aim for grade 6 on the pages people need most, like applying,
+    paying, and reporting. The quickest wins are simple: one idea per sentence, common words, the
+    action first, and headings and lists in place of long paragraphs.</p>
+  {% include "tool-related.html" %}
   {% include "faq.html" %}
   {% include "tool-demo.html" %}
 </div>
@@ -138,33 +111,30 @@ faq:
     </div>
     <div class="col-12 col-sm-12 col-md-2 col-lg-2 col-xl-2"></div>
   </div>
-</div>
+  <script src="/js/messages.js" defer></script>
+  <script src="/js/field-errors.js" defer></script>
+  <script src="/js/action-buttons.js" defer></script>
+  <script type="module" src="/js/readit.js"></script>
+  <script>
+    document.getElementById('readability-form').addEventListener('submit', function () {
+      if (typeof gtag === 'function') gtag('event', 'tool_run', { tool: 'readability' });
+    });
+  </script>
 
-<script src="/js/messages.js" defer></script>
-<script src="/js/field-errors.js" defer></script>
-<script src="/js/action-buttons.js" defer></script>
-<script type="module" src="/js/readit.js"></script>
-<script>
-  document.getElementById('readability-form').addEventListener('submit', function () {
-    if (typeof gtag === 'function') gtag('event', 'tool_run', { tool: 'readability' });
-  });
-</script>
-
-{% include "tool-related.html" %}
-
-<!-- all the code for this feature is in the js file, 
- this html is here to let the css trimmer keep the classes associated with the cards we will display -->
-<div class="card mb-3 text-bg-danger col-12 col-sm-12 col-md-6 col-lg-5 d-flex align-items-stretch d-none">
-  <div class="card-header">
-    <a href="https://standards.scangov.org/readability/" class="cardlink">Readability (ARI) <i class="fa-solid fa-circle-question"></i></a>
+  <!-- all the code for this feature is in the js file, 
+   this html is here to let the css trimmer keep the classes associated with the cards we will display -->
+  <div class="card mb-3 text-bg-danger col-12 col-sm-12 col-md-6 col-lg-5 d-flex align-items-stretch d-none">
+    <div class="card-header">
+      <a href="https://standards.scangov.org/readability/" class="cardlink">Readability (ARI) <i class="fa-solid fa-circle-question"></i></a>
+    </div>
+    <span class="card-body text-center pt-5 text-decoration-none">
+      <p class="display-1">
+        10
+      </p>
+    </span>
+    <span class="card-footer cardlink">ARI goal: 8 (or below)</span>
   </div>
-  <span class="card-body text-center pt-5 text-decoration-none">
-    <p class="display-1">
-      10
-    </p>
-  </span>
-  <span class="card-footer cardlink">ARI goal: 8 (or below)</span>
+  <div class="d-flex flex-wrap gap-2 mt-3 d-none"><button type="button" class="btn btn-outline-primary" aria-label="Actions"><i class="fa-solid fa-rotate-left"></i> <i class="fa-solid fa-link"></i> <i class="fa-solid fa-copy"></i> <i class="fa-solid fa-file-lines"></i> <i class="fa-solid fa-circle-question"></i></button><span class="align-self-center"></span></div>
+  <div class="accordion d-none"><div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" type="button"></button></h2><div class="accordion-collapse collapse"><div class="accordion-body"></div></div></div></div>
+  <div class="card-body d-flex align-items-center justify-content-center d-none"><div class="display-1">5</div></div>
 </div>
-<div class="d-flex flex-wrap gap-2 mt-3 d-none"><button type="button" class="btn btn-outline-primary" aria-label="Actions"><i class="fa-solid fa-rotate-left"></i> <i class="fa-solid fa-link"></i> <i class="fa-solid fa-copy"></i> <i class="fa-solid fa-file-lines"></i> <i class="fa-solid fa-circle-question"></i></button><span class="align-self-center"></span></div>
-<div class="accordion d-none"><div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" type="button"></button></h2><div class="accordion-collapse collapse"><div class="accordion-body"></div></div></div></div>
-<div class="card-body d-flex align-items-center justify-content-center d-none"><div class="display-1">5</div></div>

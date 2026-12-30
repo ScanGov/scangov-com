@@ -1,92 +1,38 @@
 {#
-  Related news and features for a tool page. Set `indicator` in the tool's front
-  matter (e.g. indicator: readability). Shows the indicator the tool checks, then
-  related features and news. News posts match on their `indicators` list,
-  features on their `indicator` field in features.json. A tool that covers
-  several indicators sets `toolIndicators` (a list of indicator urls) instead.
+  The "Related" list for a tool page: the last section in its alert-info box,
+  before the FAQ. Links the indicators the tool covers, the standards, the
+  matching features (features.json `indicator`), the indicator's
+  scores on scangov.org (one-indicator tools), the tool's own extra links
+  (`relatedLinks` in front matter: url and title), and the tool's news post
+  (`news` in _data/tools.json, matched on the post's file name).
+  The indicators come from `indicators` in _data/tools.json for this page.
 #}
-{% set relatedList = toolIndicators or ([indicator] if indicator else []) %}
-{% if relatedList | length %}
-<div class="container page-section">
-  <div class="row">
-    <div class="col-12">
-      <h2>{{ "Indicators" if relatedList | length > 1 else "Indicator" }}</h2>
-      <div class="row g-3">
-        {% for ind in indicators %}
-          {% if ind.url in relatedList %}
-            <div class="col-12 col-md-4 d-flex align-items-stretch">
-              <div class="card">
-                <div class="card-body">
-                  <i class="fa-solid fa-{{ ind.icon }} fa-lg d-block mb-2" aria-hidden="true"></i>
-                  <h3 class="h4 mb-2 mt-3"><a href="/{{ ind.url }}/" class="stretched-link">{{ ind.name }}</a></h3>
-                  <p class="card-text small">{{ ind.description }}</p>
-                </div>
-              </div>
-            </div>
-          {% endif %}
-        {% endfor %}
-      </div>
-    </div>
-  </div>
-</div>
-{% set hasRelatedNews = false %}
-{% for post in collections.postsByDate %}
-  {% if post.data.indicators and post.data.indicators | sharesAny(relatedList) %}
-    {% set hasRelatedNews = true %}
+{% set relatedTool = null %}
+{% for item in tools %}{% if item.url == page.url %}{% set relatedTool = item %}{% endif %}{% endfor %}
+{% if relatedTool %}
+{% set relatedList = relatedTool.indicators %}
+{% set relatedSingle = relatedList | length == 1 %}
+<h2>Related</h2>
+<ul>
+  {% if relatedSingle %}
+    {% for ind in indicators %}{% if ind.url == relatedList[0] %}
+    <li><a href="/{{ ind.url }}/">{{ ind.name }} indicator</a></li>
+    <li><a href="https://standards.scangov.org/{{ ind.url }}/">{{ ind.name }} standards</a></li>
+    <li><a href="https://scangov.org/{{ ind.url }}/">{{ ind.name }} scores</a></li>
+    {% endif %}{% endfor %}
+  {% else %}
+    <li>Indicators:
+      {%- for key in relatedList %}{% for ind in indicators %}{% if ind.url == key %} <a href="/{{ ind.url }}/">{{ ind.name }}</a>{% endif %}{% endfor %}{% if not loop.last %},{% endif %}{% endfor %}</li>
+    <li><a href="https://standards.scangov.org/">ScanGov Standards</a></li>
   {% endif %}
-{% endfor %}
-{% set hasRelatedFeatures = false %}
-{% for item in features %}
-  {% if item.indicator in relatedList %}
-    {% set hasRelatedFeatures = true %}
-  {% endif %}
-{% endfor %}
-{% if hasRelatedFeatures %}
-<div class="container page-section">
-  <div class="row">
-    <div class="col-12">
-      <h2>Features</h2>
-      <div class="row g-3">
-        {% for item in features %}
-          {% if item.indicator in relatedList %}
-            <div class="col-12 col-md-4 d-flex align-items-stretch">
-              <div class="card">
-                <div class="card-body">
-                  <i class="fa-solid {{ item.icon }} fa-lg d-block mb-2" aria-hidden="true"></i>
-                  <h3 class="h4 mb-2 mt-3"><a href="/features/{{ item.slug }}/" class="stretched-link">{{ item.title }}</a></h3>
-                  <p class="card-text small">{{ item.description }}</p>
-                </div>
-              </div>
-            </div>
-          {% endif %}
-        {% endfor %}
-      </div>
-    </div>
-  </div>
-</div>
-{% endif %}
-{% if hasRelatedNews %}
-<div class="container page-section">
-  <div class="row">
-    <div class="col-12">
-      <h2>News</h2>
-      <div class="row g-3">
-        {% for post in collections.postsByDate %}
-          {% if post.data.indicators and post.data.indicators | sharesAny(relatedList) %}
-            <div class="col-12 col-md-4 d-flex align-items-stretch">
-              <div class="card">
-                <div class="card-body">
-                  <i class="fa-solid fa-newspaper fa-lg d-block mb-2" aria-hidden="true"></i>
-                  <h3 class="h4 mb-2 mt-3"><a href="{{ post.url }}" class="stretched-link">{{ post.data.title }}</a></h3>
-                  <p class="card-text small">{{ post.data.description }}</p>
-                </div>
-              </div>
-            </div>
-          {% endif %}
-        {% endfor %}
-      </div>
-    </div>
-  </div>
-</div>
-{% endif %}
+  {% for item in features %}{% if item.indicator in relatedList %}
+    <li><a href="/features/{{ item.slug }}/">{{ item.title }} feature</a></li>
+  {% endif %}{% endfor %}
+  {% for link in relatedLinks %}
+    <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+  {% endfor %}
+  {% if relatedTool.news %}{% for post in collections.postsByDate %}{% if post.inputPath.endsWith(relatedTool.news) %}
+    <li><a href="{{ post.url }}">{{ post.data.title }}</a></li>
+  {% endif %}{% endfor %}{% endif %}
+</ul>
 {% endif %}

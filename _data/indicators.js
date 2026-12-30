@@ -41,26 +41,15 @@ export default async () => {
     // which also emits the FAQPage JSON-LD.
     const faqs = {};
 
-    // Free tools related to each indicator, shown in a Tools section on the
-    // indicator page by content/indicator.html.
-    const tools = {
-        readability: [
-            {
-                name: 'Readability scan',
-                url: '/tools/readability/',
-                icon: 'fa-book-open-reader',
-                description: 'Check the reading grade level of any web page against the plain language standard.'
-            }
-        ],
-        botability: [
-            {
-                name: 'Good bot scan',
-                url: '/tools/good-bot-scan/',
-                icon: 'fa-plug-circle-check',
-                description: 'Check if good bots like ScanGovBot can scan your website.'
-            }
-        ]
-    };
+    // Free tools that cover each indicator (_data/tools.json), shown in a Tools
+    // section on the indicator and feature pages. Tools that check only this
+    // indicator come first, then tools whose main (first) indicator it is.
+    const allTools = JSON.parse(readFileSync(new URL('./tools.json', import.meta.url), 'utf8'));
+    const toolsFor = key => allTools
+        .filter(t => t.indicators.includes(key))
+        .map(t => ({ t, rank: t.indicators.length === 1 ? 0 : t.indicators[0] === key ? 1 : 2 }))
+        .sort((a, b) => a.rank - b.rank)
+        .map(x => x.t);
 
     // Features that name an indicator ("indicator" in features.json), shown in a
     // Features section on the indicator page by content/indicator.html.
@@ -97,7 +86,7 @@ export default async () => {
             what: whatCopy[key] ?? '',
             extraInclude: extraIncludes[key],
             faq: faqs[key],
-            tools: tools[key],
+            tools: toolsFor(key),
             features: features.filter(f => f.indicator === key),
             why: value.why,
             risk: value.risk,

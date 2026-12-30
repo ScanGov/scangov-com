@@ -26,6 +26,7 @@ noindex: true
             <div id="rfp-content">
                 {% include "rfp_content.html" %}
             </div>
+            <div id="compare-link" class="d-none d-print-none"><p><a href="/tools/compare/">See how these websites score now</a> on accessibility, AI and search readiness, security, usability, and readability.</p></div>
         </div>
         <div class="col-12 col-sm-12 col-md-1 col-lg-1 col-xl-1"></div>
     </div>
@@ -33,3 +34,4 @@ noindex: true
 <script>
     document.getElementsByClassName('lead')[0].innerHTML = '<span class="organization">' + params.get('organization') + '</span> website';
 </script>
+<script src="/js/compare-link.js" defer></script>

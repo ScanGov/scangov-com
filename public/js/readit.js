@@ -132,6 +132,7 @@ form.addEventListener('submit', async (event) => {
           <li>Sentences: ${readabilityInfo.sentences}</li>
           <li>Text length: ${readabilityInfo.textLength}</li>
         </ul>
+        <p><a href="/features/readability/">Check every page of your site</a> with ScanGov readability monitoring.</p>
         <div class="accordion mt-4">
           <div class="accordion-item">
             <h2 class="accordion-header" id="scanned-heading">
