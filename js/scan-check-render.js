@@ -268,6 +268,19 @@ export function verdictKey(data) {
   return 'goodBot.scan.failed';
 }
 
+// What to do next, tied to the rest of ScanGov: a site the bot can scan can be
+// compared with others; a blocked site needs to know what to allow.
+export function nextStep(key, domain) {
+  if (key === 'goodBot.scan.done' || key === 'goodBot.refusals.notice') {
+    return `
+      <h2 class="h3">Next</h2>
+      <p>See how <code>${escapeHtml(domain)}</code> scores: <a href="/tools/compare/?sites=${encodeURIComponent(domain)}">compare scores</a>.</p>`;
+  }
+  return `
+      <h2 class="h3">Next</h2>
+      <p>Learn what to allow on the <a href="/bot/">ScanGovBot</a> page.</p>`;
+}
+
 // The details under the verdict message: what we found, what to do, who
 // answered, every request, and a link to share. A callout, so no live role.
 export function renderResults(data, statusDef, domain) {
@@ -293,6 +306,7 @@ export function renderResults(data, statusDef, domain) {
       ${found ? `<h2 class="h3">What we found</h2><p>${found}</p>` : ''}
       ${explain}
       ${renderAttribution(data)}
+      ${nextStep(key, domain)}
       <h2 class="h3">Details</h2>
       ${renderStepsTable(data, domain)}
       ${reportBlock()}
