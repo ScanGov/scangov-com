@@ -2,47 +2,54 @@
 layout: layouts/default
 
 ---
+{% set booking = demo[0] %}
 <div class="container">
-  <div class="row">
-    <div class="col-12">
-      <h2 class="mb-3">Schedule</h2>
-      <div class="mb-4 pb-4 border-bottom">
-        <div class="row g-3">
-          {% for item in demo %}
-            <div class="col-12 col-sm-12 col-md-6 col-lg-4 col-xl-4 d-flex align-items-stretch">
-              <div class="card text-center">
-                <div class="card-body">
-                  <h3 class="mb-2">{{ item.title }}</h3>
-                  {% if item.duration %}
-                    <p class="card-text small">({{ item.duration }})</p>
-                  {% endif %}
-                  {% if item.description %}
-                    <p class="card-text small">{{ item.description }}</p>
-                  {% endif %}
-                  {% if item.link %}
-                    <a href="{{ item.link }}" class="btn btn-primary"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i>Schedule</a>
-                  {% endif %}
-                </div>
-              </div>
-            </div>
-          {% endfor %}
+  <div class="pb-4 mb-4 border-bottom">
+    <a href="{{ booking.link }}" class="btn btn-primary btn-lg mt-0"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i>Schedule demo</a>
+  </div>
+</div>
+
+<div class="container page-section">
+  <h2>What the demo covers</h2>
+  <div class="row g-3">
+    {% for step in booking.steps %}
+      <div class="col-12 col-md-4 d-flex align-items-stretch">
+        <div class="card">
+          <div class="card-body">
+            <i class="fa-solid {{ step.icon }} fa-lg d-block mb-3" aria-hidden="true"></i>
+            <h3>{{ step.title }}</h3>
+            <p class="card-text small">{{ step.description }}</p>
+          </div>
         </div>
       </div>
-      <h2 class="mb-3">Watch</h2>
-      <div class="row g-3 mb-3">
-        {% for item in features.slice(0, 6) %}
-          <div class="col-12 col-sm-12 col-md-4 col-lg-4 col-xl-4 d-flex align-items-stretch">
-            <div class="card">
-              <div class="card-body">
-                <i class="fa-solid fa-circle-play fa-lg d-block mb-2" aria-hidden="true"></i>
-                <h3 class="h4 mb-2 mt-3"><a href="/features/{{ item.slug }}/" class="stretched-link">{{ item.title }}</a></h3>
-                {% if item.description %}<p class="card-text small">{{ item.description }}</p>{% endif %}
-              </div>
-            </div>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="container page-section">
+  <h2 class="mb-3">Who it's for</h2>
+  <div class="row g-3">
+    {% for item in who %}
+      <div class="col-12 col-sm-6 col-lg-4 d-flex align-items-stretch">
+        <div class="card w-100">
+          <div class="card-body">
+            <i class="fa-solid {{ item.icon }} fa-lg d-block mb-3" aria-hidden="true"></i>
+            <h3 class="h5 mb-2">{{ item.title }}</h3>
+            <p class="card-text small text-body-secondary mb-0">{{ item.description }}</p>
           </div>
-        {% endfor %}
+        </div>
       </div>
-      {{ content | safe }}
+    {% endfor %}
+  </div>
+</div>
+
+<div class="container page-section">
+  <div class="card p-4 p-md-5 text-center">
+    <h2 class="mb-3">Start building services that serve everyone</h2>
+    <div>
+      <a href="{{ booking.link }}" class="btn btn-primary">
+        <i class="fa-solid fa-calendar-check" aria-hidden="true"></i>Schedule demo</a>
     </div>
   </div>
 </div>
+{{ content | safe }}
