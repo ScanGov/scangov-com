@@ -20,6 +20,10 @@ relatedLinks:
     title: "Automated Readability Index standard"
   - url: https://standards.scangov.org/flesch-kincaid/
     title: "Flesch-Kincaid standard"
+  - url: https://www.plainlanguage.gov/guidelines/
+    title: "Federal plain language guidelines"
+  - url: https://digital.gov/topics/plain-language
+    title: "Digital.gov plain language tips"
 home: false
 faq:
   - q: What reading grade should web content be?
@@ -89,19 +93,16 @@ faq:
   <p>The scan follows the <a href="https://standards.scangov.org/readability/">readability standard</a>.
     It pulls out the main text of the page and skips menus and boilerplate. Some parts of a page,
     like headings, have no punctuation, so the scan adds a period to the end of each one. Then it runs
-    the public equations for the
-    <a href="https://standards.scangov.org/automated-readability-index/">Automated Readability Index (ARI)</a>
-    and the
-    <a href="https://en.wikipedia.org/wiki/Flesch%E2%80%93Kincaid_readability_tests">Flesch–Kincaid readability tests</a>.
+    the public equations for
+    <a href="https://standards.scangov.org/automated-readability-index/">ARI</a>
+    and
+    <a href="https://en.wikipedia.org/wiki/Flesch%E2%80%93Kincaid_readability_tests" class="text-nowrap">Flesch–Kincaid</a>.
     ARI counts characters, words, and sentences. Flesch–Kincaid also counts syllables. A page passes
     when its ARI rounds to grade 8 or below, the same rule as the ScanGov scan.</p>
   <h2>What grade to aim for</h2>
   <p>Grade 8 is the lowest bar. Aim for grade 6 on the pages people need most, like applying,
     paying, and reporting. The quickest wins are simple: one idea per sentence, common words, the
-    action first, and headings and lists in place of long paragraphs. The
-    <a href="https://www.plainlanguage.gov/guidelines/">federal plain language guidelines</a> and
-    <a href="https://digital.gov/topics/plain-language">digital.gov plain language tips</a> have
-    more.</p>
+    action first, and headings and lists in place of long paragraphs.</p>
   {% include "tool-related.html" %}
   {% include "faq.html" %}
   {% include "tool-demo.html" %}
