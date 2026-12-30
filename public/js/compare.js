@@ -1,8 +1,14 @@
-// Compare scores tool (content/tools/compare/index.html). Reads the scores
+// Compare scores tool. Single source of truth, maintained in ScanGov/components
+// and copied to scangov-com (content/tools/compare/index.html) and scangov (the
+// Compare view of a domain, content/profile/specific.html). Reads the scores
 // file scangov.org publishes (/data/compare.json), shows the picked sites side
 // by side, and keeps them in the address (?sites=a.gov,b.gov) so Copy link
 // shares the comparison. The shared action bar (action-buttons.js) does Copy
 // link, Copy, Download and Print; this file registers the table formats.
+//
+// A results box (#compare-results) with data-fixed-site="ca.gov" (the domain pages) always compares that
+// site first. It is shown as text, not a field, is never in ?sites=, and leaves
+// room for 3 more. Other query parameters (?attr=compare) are kept.
 
 const MAX = 4;
 const form = document.getElementById('compare-form');
@@ -15,10 +21,13 @@ const results = document.getElementById('compare-results');
 const heading = document.getElementById('compare-heading');
 const tableWrap = document.getElementById('compare-table-wrap');
 const topics = JSON.parse(document.getElementById('compare-topics').textContent);
+const fixed = results.dataset.fixedSite || '';
+const maxFields = fixed ? MAX - 1 : MAX;
 
 // The scangov.org dev server (port 8080) serves the same file for local testing.
 const local = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
-const source = local ? 'http://localhost:8080/data/compare.json' : results.dataset.source;
+// A relative source (scangov.org itself) needs no switch.
+const source = local && /^https?:/.test(results.dataset.source) ? 'http://localhost:8080/data/compare.json' : results.dataset.source;
 const profiles = results.dataset.profiles;
 
 // ---- Fields ----
@@ -56,7 +65,7 @@ function refresh() {
     button.classList.toggle('d-none', all.length < 2);
     button.setAttribute('aria-label', 'Remove website ' + (index + 1));
   });
-  addButton.disabled = all.length >= MAX || all.some(function (input) { return !input.value.trim(); });
+  addButton.disabled = all.length >= maxFields || all.some(function (input) { return !input.value.trim(); });
 }
 function addField(value) {
   const input = document.createElement('input');
@@ -367,17 +376,27 @@ function busy(on) {
   } else if (submit.dataset.label) submit.textContent = submit.dataset.label;
 }
 
+// Write the picked sites to ?sites=, keeping the address's other parameters.
+function writeAddress() {
+  const params = new URLSearchParams(location.search);
+  const sites = picked.map(function (site) { return site.domain; }).filter(function (domain) { return !fixed || domain !== picked[0].domain; });
+  if (sites.length) params.set('sites', sites.join(','));
+  else params.delete('sites');
+  const query = params.toString().replace(/%2C/g, ',');
+  history.replaceState(null, '', location.pathname + (query ? '?' + query : '') + location.hash);
+}
+
 function clearResults() {
   picked = [];
   results.classList.add('d-none');
   tableWrap.replaceChildren();
-  history.replaceState(null, '', location.pathname);
+  writeAddress();
 }
 
 async function compare(moveFocus) {
   window.sgFieldErrors.clear(form);
   const filled = fields().filter(function (input) { return input.value.trim(); });
-  if (!filled.length) { clearResults(); return; }
+  if (!filled.length && !fixed) { clearResults(); return; }
   busy(true);
   let data;
   try { data = await loadData(); } catch (error) {
@@ -389,6 +408,8 @@ async function compare(moveFocus) {
   busy(false);
   const errors = {};
   const sites = [];
+  const own = fixed ? resolve(data, fixed) : null;
+  if (own) sites.push(own);
   for (const input of filled) {
     const site = resolve(data, input.value);
     if (!site) errors[input.id] = { key: 'compare.site.invalid', vars: { domain: input.value.trim() } };
@@ -398,9 +419,10 @@ async function compare(moveFocus) {
     }
   }
   if (Object.keys(errors).length) { window.sgFieldErrors.show(form, errors); return; }
+  if (!sites.length) { clearResults(); return; }
   picked = sites;
   render();
-  history.replaceState(null, '', location.pathname + '?sites=' + picked.map(function (site) { return site.domain; }).join(','));
+  writeAddress();
   if (moveFocus) heading.focus();
 }
 
@@ -412,14 +434,24 @@ form.addEventListener('submit', function (event) {
 form.addEventListener('reset', function () {
   list.replaceChildren();
   window.sgFieldErrors.clear(form);
-  clearResults();
-  setTimeout(refresh);
+  // With a fixed site, Reset goes back to that site on its own.
+  if (fixed) setTimeout(function () { refresh(); compare(false); });
+  else {
+    clearResults();
+    setTimeout(refresh);
+  }
 });
 
-// A shared link: fill the fields and show the table.
+// A shared link: fill the fields and show the table. With a fixed site, show
+// that site even with no ?sites=, but only when the form is on screen (the
+// domain pages hide the views they are not showing).
 (function () {
   const sites = (new URLSearchParams(location.search).get('sites') || '')
-    .split(',').map(function (site) { return site.trim(); }).filter(Boolean).slice(0, MAX);
+    .split(',').map(function (site) { return site.trim(); }).filter(Boolean).slice(0, maxFields);
+  if (fixed) {
+    if (form.closest('.d-none')) return;
+    if (!sites.length) { compare(false); return; }
+  }
   if (!sites.length) return;
   first.value = sites[0];
   sites.slice(1).forEach(addField);
