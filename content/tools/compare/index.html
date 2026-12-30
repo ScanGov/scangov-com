@@ -18,6 +18,9 @@ toolIndicators:
   - security
   - usability
   - readability
+relatedLinks:
+  - url: https://scangov.org/rankings/
+    title: "Rankings: every site on the ScanGov list, ranked"
 home: false
 faq:
   - q: Where do the scores come from?
@@ -108,11 +111,7 @@ faq:
         <p>Each score is out of 100. Higher is better. The overall score is the share of
           <a href="https://standards.scangov.org/">ScanGov standards</a> the homepage passes. Each site
           name links to its full profile, with the standards it passes and the ones to fix.</p>
-        <h2>Guidance</h2>
-        <ul>
-          <li><a href="https://scangov.org/rankings/">Rankings</a>: every site on the ScanGov list, ranked</li>
-          <li><a href="https://standards.scangov.org/">ScanGov Standards</a></li>
-        </ul>
+        {% include "tool-related.html" %}
         {% include "faq.html" %}
         {% include "tool-demo.html" %}
       </div>
@@ -120,13 +119,8 @@ faq:
     </div>
     <div class="col-12 col-sm-12 col-md-2 col-lg-2 col-xl-2"></div>
   </div>
-</div>
-
-<script src="/js/messages.js" defer></script>
-<script src="/js/field-errors.js" defer></script>
-<script src="/js/action-buttons.js" defer></script>
-<script type="module" src="/js/compare.js"></script>
-
-<div class="d-print-none">
-{% include "tool-related.html" %}
+  <script src="/js/messages.js" defer></script>
+  <script src="/js/field-errors.js" defer></script>
+  <script src="/js/action-buttons.js" defer></script>
+  <script type="module" src="/js/compare.js"></script>
 </div>

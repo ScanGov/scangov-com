@@ -1,0 +1,46 @@
+[
+  {
+    "slug": "rfp-generator",
+    "name": "Website request for proposal (RFP) generator",
+    "url": "/tools/rfp-generator/",
+    "icon": "fa-file-contract",
+    "description": "Generate a website request for proposal with ScanGov Standards written in as requirements.",
+    "indicators": ["botability", "accessibility", "security", "usability", "readability"],
+    "news": "2025-11-23-scangov-website-rfp-generator.md"
+  },
+  {
+    "slug": "good-bot-scan",
+    "name": "Good bot scan",
+    "url": "/tools/good-bot-scan/",
+    "icon": "fa-plug-circle-check",
+    "description": "Check if good bots like ScanGovBot can scan your website.",
+    "indicators": ["botability"],
+    "news": "2026-09-08-good-bot-scan.md"
+  },
+  {
+    "slug": "readability",
+    "name": "Readability scan",
+    "url": "/tools/readability/",
+    "icon": "fa-book-open-reader",
+    "description": "Check the reading grade level of any web page against the plain language standard.",
+    "indicators": ["readability"],
+    "news": "2025-10-27-scangov-readability-scanner.md"
+  },
+  {
+    "slug": "compare",
+    "name": "Compare scores",
+    "url": "/tools/compare/",
+    "icon": "fa-arrow-right-arrow-left",
+    "description": "Compare the scores of up to four websites side by side.",
+    "indicators": ["accessibility", "botability", "security", "usability", "readability"]
+  },
+  {
+    "slug": "policy-generator",
+    "name": "Digital experience policy generator",
+    "url": "/tools/policy-generator/",
+    "icon": "fa-scroll",
+    "description": "Write one policy for accessibility, AI readiness, security, usability, and plain language.",
+    "indicators": ["accessibility", "botability", "security", "usability", "readability"],
+    "news": "2026-10-30-digital-experience-policy-generator.md"
+  }
+]

@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   resolveStatusCode, refusalPhrases, describeStep, renderStepsTable, renderAttribution,
-  operatorAsk, blockSummary, renderResults, renderProgress, verdictKey, escapeHtml, SCANGOV_IP,
+  operatorAsk, blockSummary, renderResults, renderProgress, verdictKey, escapeHtml, SCANGOV_IP, nextStep,
 } from '../public/js/scan-check-render.js';
 
 const DOMAIN = 'www.contracosta.ca.gov';
@@ -170,4 +170,12 @@ test('renderResults: failed gives the reason; values are escaped', () => {
   assert.doesNotMatch(evil, /<script>/);
   const evilReason = renderResults({ ...FAILED, reason: '<img src=x onerror=1>' }, undefined, 'slow.gov');
   assert.match(evilReason, /&lt;img src=x onerror=1&gt;/);
+});
+
+test('nextStep: a scannable site links to compare, a blocked one to ScanGovBot', () => {
+  assert.match(nextStep('goodBot.scan.done', DOMAIN), /\/tools\/compare\/\?sites=www\.contracosta\.ca\.gov/);
+  assert.match(nextStep('goodBot.refusals.notice', DOMAIN), /\/tools\/compare\//);
+  assert.match(nextStep('goodBot.scan.failed', DOMAIN), /href="\/bot\/"/);
+  assert.match(nextStep('goodBot.load.failed', DOMAIN), /href="\/bot\/"/);
+  assert.match(renderResults(BLOCKED_999, STATUS_999, DOMAIN), /href="\/bot\/"/);
 });

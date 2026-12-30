@@ -1,7 +1,7 @@
 ---
 layout: "layouts/default"
 date: 2026-10-30
-modified: 2026-12-28
+modified: 2026-12-29
 author: ScanGov
 title: "Digital experience policy generator"
 toolName: "Policy generator"
@@ -13,7 +13,6 @@ description: "Generate a digital experience policy template that covers AI readi
 permalink: /tools/policy-generator/
 isTool: true
 video: vXONZgkTzyM
-toolIndicators: [accessibility, botability, security, usability, readability]
 faq:
   - q: What is a digital experience policy?
     a: >-
@@ -292,45 +291,44 @@ faq:
           <li>Procurement, exceptions, and review: how new work launches and how the policy changes</li>
           <li>Adopted standards: the five ScanGov Standards categories, linked, and the named standards in each, with what is required and what is expected</li>
         </ul>
-{% include "faq.html" %}
+        {% include "tool-related.html" %}
+        {% include "faq.html" %}
         {% include "tool-demo.html" %}
       </div>
 
     </div>
     <div class="col-12 col-sm-12 col-md-2 col-lg-2 col-xl-2"></div>
   </div>
-</div>
-<script type="module">
-  import { fieldList } from '/js/field-list.js';
+  <script type="module">
+    import { fieldList } from '/js/field-list.js';
 
-  const websites = fieldList(document.getElementById('website-list'), document.getElementById('add-website'), 'website', 'Website');
-  const monitors = fieldList(document.getElementById('monitor-list'), document.getElementById('add-monitor'), 'monitor-other', 'Other tool');
-  document.getElementById('policy-form').addEventListener('reset', function () {
-    websites.trim(1);
-    monitors.trim(0);
-  });
-
-  // Repopulate the form from the query string so "Edit" on the
-  // generated policy brings the previous answers back.
-  (function () {
-    const params = new URLSearchParams(location.search);
-    if (!params.has('organization')) return;
-    const form = document.getElementById('policy-form');
-    document.getElementById('customize-body').classList.add('show');
-    document.querySelector('#customize .accordion-button').classList.remove('collapsed');
-    document.querySelector('#customize .accordion-button').setAttribute('aria-expanded', 'true');
-    params.getAll('website').forEach(function (site, index) {
-      if (index) websites.add(site); else document.getElementById('website').value = site;
+    const websites = fieldList(document.getElementById('website-list'), document.getElementById('add-website'), 'website', 'Website');
+    const monitors = fieldList(document.getElementById('monitor-list'), document.getElementById('add-monitor'), 'monitor-other', 'Other tool');
+    document.getElementById('policy-form').addEventListener('reset', function () {
+      websites.trim(1);
+      monitors.trim(0);
     });
-    params.getAll('monitor-other').forEach(function (tool) { monitors.add(tool); });
-    websites.update();
-    for (const box of form.querySelectorAll('input[type=checkbox]')) box.checked = params.getAll(box.name).includes(box.value);
-    for (const field of form.querySelectorAll('input:not([type=checkbox]), select'))
-      if (field.name !== 'website' && field.name !== 'monitor-other' && params.has(field.name)) field.value = params.get(field.name);
-  })();
-  document.getElementById('policy-form').addEventListener('submit', function () {
-    if (typeof gtag === 'function') gtag('event', 'tool_run', { tool: 'policy-generator' });
-  });
-</script>
 
-{% include "tool-related.html" %}
+    // Repopulate the form from the query string so "Edit" on the
+    // generated policy brings the previous answers back.
+    (function () {
+      const params = new URLSearchParams(location.search);
+      if (!params.has('organization')) return;
+      const form = document.getElementById('policy-form');
+      document.getElementById('customize-body').classList.add('show');
+      document.querySelector('#customize .accordion-button').classList.remove('collapsed');
+      document.querySelector('#customize .accordion-button').setAttribute('aria-expanded', 'true');
+      params.getAll('website').forEach(function (site, index) {
+        if (index) websites.add(site); else document.getElementById('website').value = site;
+      });
+      params.getAll('monitor-other').forEach(function (tool) { monitors.add(tool); });
+      websites.update();
+      for (const box of form.querySelectorAll('input[type=checkbox]')) box.checked = params.getAll(box.name).includes(box.value);
+      for (const field of form.querySelectorAll('input:not([type=checkbox]), select'))
+        if (field.name !== 'website' && field.name !== 'monitor-other' && params.has(field.name)) field.value = params.get(field.name);
+    })();
+    document.getElementById('policy-form').addEventListener('submit', function () {
+      if (typeof gtag === 'function') gtag('event', 'tool_run', { tool: 'policy-generator' });
+    });
+  </script>
+</div>
