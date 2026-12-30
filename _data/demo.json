@@ -1,8 +1,25 @@
 [
     {
         "title": "Demo + Q&A",
-        "duration": "",
+        "duration": "45 minutes",
         "link": "https://calendar.app.google/SN3EZG5sQY7SguQU8",
-        "icon": "fa-solid fa-calendar-check"
+        "icon": "fa-solid fa-calendar-check",
+        "steps": [
+            {
+                "title": "A live scan of your site",
+                "description": "We scan one of your domains during the call and walk through its accessibility, security, usability, readability, and AI-readiness grades.",
+                "icon": "fa-magnifying-glass"
+            },
+            {
+                "title": "Your dashboard and tasklist",
+                "description": "We show how ScanGov ranks issues by impact, so your team knows what to fix first and can track progress.",
+                "icon": "fa-list-check"
+            },
+            {
+                "title": "Plans and buying questions",
+                "description": "We answer your questions about plans, pricing, invoices, and purchase orders, and help you pick the right fit.",
+                "icon": "fa-handshake"
+            }
+        ]
     }
 ]
