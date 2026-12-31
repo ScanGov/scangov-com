@@ -21,9 +21,19 @@
           </ul>
         </div>
         <div class="card-footer">
+          {% if orders.url %}
+          <form method="post" action="{{ orders.url }}/order">
+            <input type="hidden" name="type" value="buy">
+            <input type="hidden" name="plan" value="{{ item.shortName | lower }}">
+            <button type="submit" class="w-100 btn btn-primary">{{ item.ctaText }}<span class="visually-hidden"> {{ item.title }} plan</span></button>
+          </form>
+          <a class="d-inline-block mt-3 py-1" href="{{ orders.url }}/order?plan={{ item.shortName | lower }}">Request a quote/invoice<span class="visually-hidden"> for the {{ item.shortName }} plan</span></a>
+          {% else %}
           <a href="{{ item.ctaUrl }}" class="w-100 btn btn-primary">{{ item.ctaText }}<span class="visually-hidden"> {{ item.title }} plan</span></a>
+          {% endif %}
         </div>
       </div>
     </div>
   {% endfor %}
 </div>
+{% if orders.url %}<p>Paying with a purchase order? Request an invoice, due in 30 days. Prices don't include sales tax.</p>{% endif %}
