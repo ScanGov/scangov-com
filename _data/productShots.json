@@ -1,0 +1,89 @@
+{
+  "domain": "ca.gov",
+  "shots": {
+    "dashboard": {
+      "desktop": {
+        "width": 1440,
+        "height": 723
+      },
+      "phone": {
+        "width": 390,
+        "height": 693
+      }
+    },
+    "pulse": {
+      "desktop": {
+        "width": 1440,
+        "height": 710
+      },
+      "phone": {
+        "width": 390,
+        "height": 467
+      }
+    },
+    "tasklist": {
+      "desktop": {
+        "width": 1440,
+        "height": 811
+      },
+      "phone": {
+        "width": 390,
+        "height": 705
+      }
+    },
+    "scorecard": {
+      "desktop": {
+        "width": 1440,
+        "height": 487
+      },
+      "phone": {
+        "width": 390,
+        "height": 606
+      }
+    }
+  },
+  "grades": {
+    "tasks": "10",
+    "overall": "A",
+    "accessibility": "A",
+    "botability": "A",
+    "security": "A",
+    "usability": "A",
+    "readability": "F",
+    "broken_links": "2"
+  },
+  "latest": {
+    "date": "December 3, 2026",
+    "overall": 98,
+    "accessibility": 99,
+    "botability": 99,
+    "security": 99,
+    "usability": 99,
+    "readability": 42
+  },
+  "first": {
+    "date": "October 4, 2026",
+    "overall": 98,
+    "accessibility": 99,
+    "botability": 99,
+    "security": 99,
+    "usability": 83,
+    "readability": null
+  },
+  "tasks": [
+    {
+      "pages": 144,
+      "issue": "Reading level"
+    },
+    {
+      "pages": 24,
+      "issue": "Touch target size"
+    },
+    {
+      "pages": 5,
+      "issue": "Heading order"
+    }
+  ],
+  "scanned": "December 3, 2026",
+  "pages": 551
+}

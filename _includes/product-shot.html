@@ -1,0 +1,24 @@
+{#
+  A product screenshot that matches the visitor's light or dark setting. The
+  browser picks one file, with no JavaScript. Images and numbers come from
+  scripts/capture-screenshots.mjs.
+
+  Set before including:
+    shotName     a key in _data/productShots.json, such as "dashboard"
+    shotAlt      the main facts in the image
+    shotCaption  the visible caption
+    shotFirst    true for the image at the top of the page
+
+  eleventy:ignore keeps the image plugin from rewriting the sources.
+#}
+{% set shot = productShots.shots[shotName] %}
+{% set shotBase = "/assets/img/home/" + shotName %}
+<figure class="shot mb-0">
+  <picture>
+    <source media="(max-width: 575.98px) and (prefers-color-scheme: dark)" srcset="{{ shotBase }}-dark-phone.webp" width="{{ shot.phone.width }}" height="{{ shot.phone.height }}">
+    <source media="(max-width: 575.98px)" srcset="{{ shotBase }}-light-phone.webp" width="{{ shot.phone.width }}" height="{{ shot.phone.height }}">
+    <source media="(prefers-color-scheme: dark)" srcset="{{ shotBase }}-dark-desktop.webp" width="{{ shot.desktop.width }}" height="{{ shot.desktop.height }}">
+    <img src="{{ shotBase }}-light-desktop.webp" alt="{{ shotAlt }}" width="{{ shot.desktop.width }}" height="{{ shot.desktop.height }}" {% if shotFirst %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async" class="border rounded" eleventy:ignore>
+  </picture>
+  <figcaption class="small text-body-secondary mt-3">{{ shotCaption | safe }}</figcaption>
+</figure>
