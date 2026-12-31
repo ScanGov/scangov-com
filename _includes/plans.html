@@ -27,10 +27,7 @@
             <input type="hidden" name="plan" value="{{ item.shortName | lower }}">
             <button type="submit" class="w-100 btn btn-primary">{{ item.ctaText }}<span class="visually-hidden"> {{ item.title }} plan</span></button>
           </form>
-          <ul class="list-unstyled mt-3 mb-0">
-            <li><a class="d-inline-block py-1" href="{{ orders.url }}/order?plan={{ item.shortName | lower }}&amp;type=quote">Request a quote<span class="visually-hidden"> for the {{ item.shortName }} plan</span></a></li>
-            <li><a class="d-inline-block py-1" href="{{ orders.url }}/order?plan={{ item.shortName | lower }}&amp;type=invoice">Request an invoice<span class="visually-hidden"> for the {{ item.shortName }} plan</span></a></li>
-          </ul>
+          <a class="d-inline-block mt-3 py-1" href="{{ orders.url }}/order?plan={{ item.shortName | lower }}">Request a quote/invoice<span class="visually-hidden"> for the {{ item.shortName }} plan</span></a>
           {% else %}
           <a href="{{ item.ctaUrl }}" class="w-100 btn btn-primary">{{ item.ctaText }}<span class="visually-hidden"> {{ item.title }} plan</span></a>
           {% endif %}
