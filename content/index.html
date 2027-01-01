@@ -10,22 +10,7 @@ home: true
 softwareSchema: true
 ---
 
-<div class="container page-section">
-  <h2 class="mb-3">Why ScanGov</h2>
-  <div class="row g-3">
-    {% for item in why %}
-      <div class="col-12 col-md-4 d-flex align-items-stretch">
-        <div class="card">
-          <div class="card-body">
-            <i class="fa-solid {{ item.icon }} fa-lg d-block mb-2" aria-hidden="true"></i>
-            <h3 class="h4 mb-2 mt-3">{{ item.title }}</h3>
-            <p class="card-text small mb-0">{{ item.description }}</p>
-          </div>
-        </div>
-      </div>
-    {% endfor %}
-  </div>
-</div>
+{% include "why-scangov.html" %}
 <div class="container page-section">
   <h2 class="mb-3">What we scan</h2>
   {% include "indicator_list.html" %}
