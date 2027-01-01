@@ -1,147 +1,121 @@
 ---
-layout: layouts/default
+layout: layouts/landing
 date: 2025-02-23
-modified: 2026-12-28
+modified: 2026-12-31
 author: ScanGov
-title: "Build digital services that serve everyone"
-description: "ScanGov checks every page for accessibility, security, usability, readability, and AI-readiness, so everyone can find, use, and trust your services."
+title: "Better websites. Faster."
+description: "A faster way to understand, improve, and demonstrate the quality of your digital services."
 permalink: /
-home: true
 softwareSchema: true
 ---
+{% set p = productShots %}
+{% set g = p.grades %}
+{% set site_ = "<code>" + p.domain + "</code>" %}
+{# Only the grades each image shows. #}
+{% set scorecardGrades = "Overall " + g.overall + ", Accessibility " + g.accessibility + ", Botability " + g.botability %}
+{% set dashboardGrades = scorecardGrades + ", Security " + g.security + ", Usability " + g.usability %}
 
-{% include "why-scangov.html" %}
+<div class="hero pt-5">
+  <div class="container text-center pt-lg-4">
+    <h1 class="display-4 mb-3">{{ title }}</h1>
+    <p class="lead fs-5 col-lg-8 mx-auto">{{ description }}</p>
+    <div class="d-flex flex-wrap justify-content-center gap-3 mb-5">
+      <a href="/plans/" class="btn btn-primary">
+        <i class="fa-solid fa-crown" aria-hidden="true"></i>Get started</a>
+      <a href="/demo/" class="btn btn-outline-primary">
+        <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>Schedule demo</a>
+    </div>
+  </div>
+  <div class="band container-fluid px-3 px-lg-5 pb-5 text-center">
+    {% set shotName = "dashboard" %}
+    {% set shotFirst = true %}
+    {% set shotAlt = "ScanGov dashboard for " + p.domain + ". Grades shown: " + dashboardGrades + "." %}
+    {% set shotCaption = "Dashboard for " + site_ + ", scanned " + p.scanned + "." %}
+    {% include "product-shot.html" %}
+  </div>
+</div>
+{% set shotFirst = false %}
+
+<div class="container page-section pt-5">
+  <section class="row g-4 g-lg-5 align-items-center" aria-labelledby="step-scan">
+    <div class="col-12 col-lg-4">
+      <p class="text-body-secondary mb-2">Scan</p>
+      <h2 id="step-scan" class="mb-3">Understand your digital experience</h2>
+      <p class="mb-0">ScanGov checks your pages and gives you a grade for each of five indicators. Pulse shows how your scores change over time.</p>
+    </div>
+    <div class="col-12 col-lg-8">
+      {% set shotName = "pulse" %}
+      {% set shotAlt = "Pulse chart of " + p.domain + " scores from " + p.first.date + " to " + p.latest.date + ". The latest overall score is " + p.latest.overall + " out of 100." %}
+      {% set shotCaption = "Pulse for " + site_ + ", " + p.first.date + " to " + p.latest.date + "." %}
+      {% include "product-shot.html" %}
+    </div>
+  </section>
+
+  <svg class="connector" viewBox="0 0 1200 112" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1000 0V36Q1000 56 980 56H420Q400 56 400 76V112" /></svg>
+
+  <section class="row g-4 g-lg-5 align-items-center mt-5 mt-lg-0" aria-labelledby="step-improve">
+    <div class="col-12 col-lg-4 order-lg-2">
+      <p class="text-body-secondary mb-2">Improve</p>
+      <h2 id="step-improve" class="mb-3">Know what to fix first</h2>
+      <p class="mb-0">The tasklist shows each issue and how many pages it affects. Get a ready-to-file issue report for every task.</p>
+    </div>
+    <div class="col-12 col-lg-8 order-lg-1">
+      {% set shotName = "tasklist" %}
+      {% set shotAlt = "ScanGov tasklist for " + p.domain + ". Top issues: " %}
+      {% for t in p.tasks %}{% set shotAlt = shotAlt + t.issue + " on " + t.pages + " pages" + ("." if loop.last else ", ") %}{% endfor %}
+      {% set shotCaption = "Tasklist for " + site_ + ", scanned " + p.scanned + "." %}
+      {% include "product-shot.html" %}
+    </div>
+  </section>
+
+  <svg class="connector" viewBox="0 0 1200 112" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M400 0V36Q400 56 420 56H780Q800 56 800 76V112" /></svg>
+
+  <section class="row g-4 g-lg-5 align-items-center mt-5 mt-lg-0" aria-labelledby="step-prove">
+    <div class="col-12 col-lg-4">
+      <p class="text-body-secondary mb-2">Prove</p>
+      <h2 id="step-prove" class="mb-3">Share your progress</h2>
+      <p class="mb-0">Give everyone a public scorecard they can understand.</p>
+    </div>
+    <div class="col-12 col-lg-8">
+      {% set shotName = "scorecard" %}
+      {% set shotAlt = "Public scorecard for " + p.domain + ". Grades shown: " + scorecardGrades + "." %}
+      {% set shotCaption = "Public scorecard for " + site_ + ", scanned " + p.scanned + "." %}
+      {% include "product-shot.html" %}
+    </div>
+  </section>
+</div>
+
 <div class="container page-section">
-  <h2 class="mb-3">What we scan</h2>
+  <h2 class="mb-3">Five digital experience indicators</h2>
   {% include "indicator_list.html" %}
 </div>
 
 <div class="container page-section">
-  <h2 class="mb-3">Features</h2>
-  {% set homeFeatures = ["tasklist", "indicator-monitoring", "scorecards", "wcag-targets", "broken-links", "readability", "sites-dashboard", "download-issues", "pulse"] %}
+  <h2 class="mb-3">Built for leaders and digital teams</h2>
   <div class="row g-3">
-    {% for slug in homeFeatures %}
-      {% for item in features %}
-        {% if item.slug == slug %}
-        <div class="col-12 col-md-4 d-flex align-items-stretch">
-          <div class="card">
-            <div class="card-body">
-              <i class="fa-solid {{ item.icon }} fa-lg d-block mb-2" aria-hidden="true"></i>
-              <h3 class="h4 mb-2 mt-3">
-                <a href="/features/{{ item.slug }}/" class="stretched-link">{{ item.title }}</a>
-              </h3>
-              <p class="card-text small">{{ item.description }}</p>
-            </div>
+    {% for item in who %}
+      {% if item.slug == "executives" or item.slug == "digital-service-teams" %}
+      <div class="col-12 col-lg-6 d-flex align-items-stretch">
+        <div class="card w-100">
+          <div class="card-body p-4">
+            <h3 class="h4 mb-3"><a href="/who-we-serve/{{ item.slug }}/">{{ item.title }}</a></h3>
+            <ul class="list-unstyled mb-0">
+              {% for point in item["items"] %}
+              <li class="mb-2">
+                <i class="fa-solid fa-check" aria-hidden="true"></i>
+                {{ point.title }}</li>{% endfor %}
+            </ul>
           </div>
         </div>
-        {% endif %}
-      {% endfor %}
+      </div>
+      {% endif %}
     {% endfor %}
   </div>
-  <a href="/features/" class="btn btn-outline-primary">Features<i class="fa-solid fa-arrow-right-long ms-2" aria-hidden="true"></i>
+  <a href="/who-we-serve/" class="btn btn-outline-primary mt-3">Who we serve<i class="fa-solid fa-arrow-right-long ms-2" aria-hidden="true"></i>
   </a>
 </div>
 
-<div class="container page-section">
-  <h2 class="mb-4">How it works</h2>
-  <div class="row justify-content-center">
-    <div class="col-12 col-md-8">
-      <ul class="timeline mb-0">
-        <li class="timeline-item pb-3">
-          <div class="card">
-            <div class="row g-0 align-items-center">
-              <div class="col-auto p-3 text-center">
-                <i class="fa-solid fa-bars-progress fa-2x" aria-hidden="true"></i>
-              </div>
-              <div class="col border-start p-3">
-                <h3 class="h5 mb-1">Scan</h3>
-                <p class="small text-body-secondary mb-0">We fully scan your website.</p>
-              </div>
-            </div>
-          </div>
-        </li>
-        <li class="timeline-item pb-3">
-          <div class="card">
-            <div class="row g-0 align-items-center">
-              <div class="col-auto p-3 text-center">
-                <i class="fa-solid fa-square-check fa-2x" aria-hidden="true"></i>
-              </div>
-              <div class="col border-start p-3">
-                <h3 class="h5 mb-1">Tasks</h3>
-                <p class="small text-body-secondary mb-0">We create a tasklist of items to fix.</p>
-              </div>
-            </div>
-          </div>
-        </li>
-        <li class="timeline-item pb-3">
-          <div class="card">
-            <div class="row g-0 align-items-center">
-              <div class="col-auto p-3 text-center">
-                <i class="fa-solid fa-screwdriver-wrench fa-2x" aria-hidden="true"></i>
-              </div>
-              <div class="col border-start p-3">
-                <h3 class="h5 mb-1">Fix</h3>
-                <p class="small text-body-secondary mb-0">You fix issues with your team or vendors.</p>
-              </div>
-            </div>
-          </div>
-        </li>
-        <li class="timeline-item pb-3">
-          <div class="card">
-            <div class="row g-0 align-items-center">
-              <div class="col-auto p-3 text-center">
-                <i class="fa-solid fa-eye fa-2x" aria-hidden="true"></i>
-              </div>
-              <div class="col border-start p-3">
-                <h3 class="h5 mb-1">Monitor</h3>
-                <p class="small text-body-secondary mb-0">We monitor your website for new issues.</p>
-              </div>
-            </div>
-          </div>
-        </li>
-        <li class="timeline-item">
-          <div class="card">
-            <div class="row g-0 align-items-center">
-              <div class="col-auto p-3 text-center">
-                <i class="fa-solid fa-star fa-2x" aria-hidden="true"></i>
-              </div>
-              <div class="col border-start p-3">
-                <h3 class="h5 mb-1">Scorecard</h3>
-                <p class="small text-body-secondary mb-0">You share your digital experience success.</p>
-              </div>
-            </div>
-          </div>
-        </li>
-      </ul>
-    </div>
-  </div>
-</div>
-
-<div class="container page-section">
-  <div class="row">
-    <div class="col-12">
-      <h2 class="mb-3">Who we serve</h2>
-      <div class="row g-3">
-        {% set homeWho = ["executives", "digital-service-teams", "third-party-vendors", "procurement-officers"] %}
-        {% for item in who %}
-          {% if item.slug in homeWho %}
-          <div class="col-12 col-sm-6 col-lg-3 d-flex align-items-stretch">
-            <div class="card p-4 text-center d-flex flex-column align-items-center position-relative">
-              <i class="fa-solid {{ item.icon }} fa-3x mt-2 mb-2" aria-hidden="true"></i>
-              <h3 class="h5 mt-3">
-                <a href="/who-we-serve/{{ item.slug }}/" class="stretched-link">{{ item.title }}</a>
-              </h3>
-              <p class="small text-body-secondary mb-0">{{ item.description }}</p>
-            </div>
-          </div>
-          {% endif %}
-        {% endfor %}
-      </div>
-      <a href="/who-we-serve/" class="btn btn-outline-primary">Who we serve<i class="fa-solid fa-arrow-right-long ms-2" aria-hidden="true"></i>
-      </a>
-    </div>
-  </div>
-</div>
+{% include "why-scangov.html" %}
 
 <div class="container page-section">
   <h2 class="mb-3">Pricing</h2>
@@ -151,22 +125,13 @@ softwareSchema: true
 </div>
 
 <div class="container page-section">
-  {% set faq = faqs | head(5) %}
-  {% set faqCards = true %}
-  {% include "faq.html" %}
-  <a href="/faq/" class="btn btn-outline-primary mt-3">More questions<i class="fa-solid fa-arrow-right-long ms-2" aria-hidden="true"></i>
-  </a>
-</div>
-
-<div class="container page-section">
   <div class="card p-4 p-md-5 text-center">
-    <h2 class="mb-3">Start building services that serve everyone</h2>
-    <div>
-      <a href="/plans" class="btn btn-primary">
-        <i class="fa-solid fa-rocket" aria-hidden="true"></i>Get started</a>
-      &nbsp;
-      <a href="/demo" class="btn btn-outline-primary">
-        <i class="fa-solid fa-calendar-check" aria-hidden="true"></i>Schedule demo</a>
+    <h2 class="mb-4">Scan. Improve. Prove.</h2>
+    <div class="d-flex flex-wrap justify-content-center gap-3">
+      <a href="/plans/" class="btn btn-primary">
+        <i class="fa-solid fa-crown" aria-hidden="true"></i>Get started</a>
+      <a href="/demo/" class="btn btn-outline-primary">
+        <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>Schedule demo</a>
     </div>
   </div>
 </div>
